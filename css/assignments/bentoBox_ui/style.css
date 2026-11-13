@@ -1,0 +1,291 @@
+*{
+    margin: 0;
+    padding: 0;  
+}
+
+body{
+    font-family:sans-serif;
+    margin: 0 ;
+    background-color: rgba(0, 0, 0, 0.966); 
+}
+
+.container{
+    width: 80%;
+    margin: 0 auto;
+    height: 90%;
+    box-sizing: border-box;
+}
+nav{
+    background-color: rgb(218, 218, 218);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    margin-bottom: 10px;
+    height: 60px;
+}
+
+
+.logo{
+    font-size: 25px;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+.navlinks a{
+    font-size: 18px;
+    padding: 0 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.buttonS{
+    background-color: black;
+    color: aliceblue;
+
+    padding: 10px;
+    display: flex;
+    width: 120px; 
+    height: 45px;
+
+    border-radius: 50px;
+    justify-content:left ;
+    align-items: center;
+    box-sizing: border-box;
+    position: relative;
+    margin-right: 10px;
+}
+
+.buttonS:hover{
+    background-color: rgb(3, 3, 185);
+}
+
+.buttonS button{
+    border: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: aliceblue;
+    font-size: 20px;
+    position: absolute;
+    z-index: 2;
+}
+
+.buttonS img{
+    width: 20px;
+    padding: 10px;
+    position: absolute;
+    right: -20px;
+    top: -16px;
+    z-index: 1;
+}
+
+
+.boxMain{
+    width: 100%;
+    height: 85vh;
+    
+    display: grid;
+    gap: 10px;
+    grid-template-columns:repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr); 
+}
+
+.box{
+    
+    border-radius: 15px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: space-between; 
+    flex-direction: column;
+    overflow:hidden;
+}
+
+
+.box:hover{
+    /* shift upwards */
+    transform: translateY(-3px);           
+    box-shadow: 0 0 20px 3px rgb(48, 47, 47);
+}
+
+
+.box1{
+    grid-column:1/3;
+    grid-row: 1/3;
+    background:linear-gradient(rgb(54, 54, 54), black);
+    color: aliceblue;
+    border: 1px solid rgba(255, 255, 255, 0.171);
+    
+
+    display: flex;
+    justify-content: space-between; 
+    flex-direction: column;
+}
+
+.box1 button{
+    font-size: 20px;
+    padding: 5px;
+    background-color: greenyellow;
+    border-radius: 10px;
+    border: 0 ;
+    margin-top: 10px;
+    width: 100px;
+}
+
+.box2{
+    grid-column:3/5;
+    display: flex;
+    justify-content: space-between; 
+    flex-direction: column;
+
+    background:linear-gradient(rgb(54, 54, 54), black);
+    color: aliceblue;
+    border: 1px solid rgba(255, 255, 255, 0.116);
+}
+
+/* card content text */
+.minitext{
+    font-size: 18px;
+    color:greenyellow;
+    margin: 20px;
+}
+
+.text{
+    font-size: 30px;
+    margin: 20px;
+}
+
+.endtext{
+    font-size: 16px;
+    margin: 20px;
+}
+
+img{
+    width: 30px;
+    margin: 20px;
+}
+.box3{
+    background-color: rgb(245, 241, 245);
+    display: flex;
+    justify-content: space-between; 
+    flex-direction: column;
+}
+
+.box4{
+    background-color: greenyellow;
+}
+
+
+.box5{
+    grid-column: 1/3;
+    background-color: rgba(0, 0, 255, 0.747);
+    background:linear-gradient(rgba(0, 0, 255, 0.911),rgba(0, 0, 255, 0.212));
+    color: white;
+}
+
+.box6{
+    grid-column: 3/5;
+    background:linear-gradient(rgb(54, 54, 54), black);
+    color: aliceblue;
+    border: 1px solid rgba(255, 255, 255, 0.089);
+}
+
+
+footer{
+    margin-top: 10px;
+    background-color: white;
+    border-radius: 10px ;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    flex-wrap:wrap;
+}
+
+.footerlink a{
+    text-decoration: none;
+    padding: 0 10px;
+    font-weight:400 ;
+}
+
+
+a{
+    color: black;
+}
+
+a:hover{
+    color:blue;
+}
+
+
+
+
+/* mobile responsive */
+@media screen and (min-width: 0px) and (max-width:1000px) {
+
+    body{
+        font-family:sans-serif;
+        margin: 0 ;
+        background-color:rgba(0, 0, 0, 0.938); 
+    }
+
+    .container{
+        width: 95%; 
+    }
+
+    /* card content text */
+    .minitext{
+        font-size: 10px;
+        color:greenyellow;
+        margin: 12px;
+    }
+
+    .text{
+        font-size: 18px;
+        margin: 12px;
+    }
+
+    .endtext{
+        font-size: 12px;
+        margin: 12px;
+    }
+
+    .logo{
+        font-size: 22px;
+        margin-left: 10px;
+        
+    }
+
+    .navlinks a{
+        font-size: 14px;
+        padding: 0 2px;
+        
+    }
+
+    .buttonS{
+        
+        padding: 10px;
+        display: flex;
+        width: 95px; 
+        height: 35px;
+        margin-right: 10px;
+    }
+
+
+    .buttonS button{
+        font-size: 15px;
+        position: absolute;
+        z-index: 2;
+    }
+
+    .buttonS img{
+        width: 15px;
+        padding: 10px;
+        position: absolute;
+        right: -21px;
+        top: -18px;
+        z-index: 1;
+    }
+
+
+}

@@ -107,7 +107,7 @@ header button:hover {
 #left img {
     display: block;
     margin: 0 auto;
-    height: 500px;
+    height: 600px;
     width: 800px;
 }
 
@@ -146,7 +146,8 @@ header button:hover {
 
 #ns input { 
     font-family: 'Jost', sans-serif;
-    width: 50%; 
+    width: 50%;
+    height: 40px; 
 }
 
 /* All form inputs */ 

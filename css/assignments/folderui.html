@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    .container{
+       margin: 100px;
+        height: 300px;
+        width: 400px;
+        background-color: yellow;
+        
+        position: relative;
+        border-radius:10px;
+        align-items: center;
+        display: flex;
+        
+    }
+
+    .rect{
+        background-color: rgb(86, 121, 235);
+        height: 80px;
+        width: 250px;
+        border-radius:  10px 10px 0 0 ;
+
+       
+        position: absolute;
+        bottom: 0;
+        left: 80px;
+    }
+
+    .box{
+        background-color:rgb(211, 211, 28);
+        height: 25px;
+        width: 150px;
+        border-radius:  10px 10px 0 0 ;
+        position: absolute;
+        bottom: 300px;
+        
+        clip-path: polygon(
+            0% 0%,
+            85% 0%,
+            100% 100%,
+            0% 100%
+        );
+    }
+
+
+    .shape{
+        margin: 100px;
+        background-color: aqua;
+        width: 200px;
+        height: 100px;
+
+
+        clip-path: polygon(
+
+        /* position , row 0 -100% */
+            0% 0%,                                  
+            80% 0%,
+            100% 100%,
+            0% 100%
+        );
+    }
+
+    .circle{
+        background-color: burlywood;
+        
+        width: 100px;
+        height: 400px;
+
+        clip-path:circle() ;
+    }
+    
+
+
+</style>
+<body>
+    <div class="container">
+        <div class="rect"></div>
+        <div class="box"></div>
+    </div>
+
+    <div class="shape"></div>
+
+
+    <div class="circle"></div>
+
+</body>
+</html>

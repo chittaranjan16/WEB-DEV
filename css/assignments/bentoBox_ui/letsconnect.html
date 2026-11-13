@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    
+
+    <style>
+        *{
+        margin: 0;
+        padding: 0;  
+        }
+
+        body{
+        font-family: sans-serif;
+        margin: 0 ;
+        background-color: black; 
+        }
+
+        .container{
+        width: 80%;
+        margin: 0 auto;
+        height: 90%;
+        box-sizing: border-box;
+        }
+
+        nav {
+            background-color: rgb(218, 218, 218);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            margin-bottom: 10px;
+            height: 60px;
+        }
+        
+        .logo{
+        font-size: 25px;
+        margin-left: 15px;
+        font-weight: bold;
+        }
+
+        .navlinks a{
+        font-size: 18px;
+        padding: 0 5px;
+        text-decoration: none;
+        color: black;
+        }
+
+        .buttonS{
+            background-color: black;
+            color: aliceblue;
+            padding: 10px;
+            display: flex;
+            width: 120px; 
+            height: 45px;
+            border-radius: 20px;
+            justify-content:left ;
+            align-items: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+
+        .buttonS button{
+            border: 0;
+            background-color: rgba(0, 0, 0, 0);
+            color: aliceblue;
+            font-size: 20px;
+            position: absolute;
+            z-index: 2;
+        }
+
+        .buttonS img{
+            width: 20px;
+            padding: 10px;
+            position: absolute;
+            right: -20px;
+            top: -15px;
+            z-index: 1;
+        }
+
+        .boxMain{
+            width: 100%;
+            height: 85vh;
+            /* background-color: aqua;  */
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+
+        .box1{
+            color: aliceblue;
+            background-color: rgb(228, 240, 240);
+            width: 80%;
+            height: 80%;
+            border-radius: 10px;
+        }
+
+        
+        footer{
+            margin-top: 10px;
+            background-color: white;
+            border-radius: 10px ;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            flex-wrap:wrap;
+        }
+
+        .footerlink a{
+            text-decoration: none;
+            padding: 0 10px;
+            font-weight:400 ;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">Portfolio</div>
+
+            <div class="navlinks">
+                <a href="#">Work</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="buttonS">
+                <button>Resume</button>
+                <img src="arrowWhite.png" alt="">
+            </div>    
+        </nav>
+
+        <section class="boxMain">
+            <div class="box1 box"></div>
+            <div class="box2"></div>
+            
+        </section>
+        <footer>
+            <div>@2026 copyright</div>
+            <div class="footerlink">
+                <a href="">Github</a>
+                <a href="">Linkdin</a>
+                <a href="">Email</a>
+            </div>
+        </footer>
+    </div>
+   
+    
+</body>
+</html>
