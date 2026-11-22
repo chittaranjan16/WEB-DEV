@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Item Adder &amp; Remover</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #f1f5f9;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        body.darkbody {
+            background-color: #0f172a;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background-color: rgb(65, 65, 65);
+            padding: 1.75rem;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            text-align: center;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 0.65rem;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 0.65rem 0.85rem;
+            font-size: 1rem;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        button {
+            padding: 0.65rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #addBtn {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        #addBtn:hover {
+            background-color: #1d4ed8;
+        }
+
+        #removeBtn {
+            width: 100%;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            margin-bottom: 1.25rem;
+        }
+
+        #removeBtn:hover {
+            background-color: #fecaca;
+        }
+
+        ul {
+            list-style-position: inside;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        li {
+            background-color: #f8fafc;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.98rem;
+        }
+
+        .mode {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+        }
+
+        .btnMode {
+            font-size: 1rem;
+            background-color: #e78d04;
+            color: #0f172a;
+            min-width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Quick Item List</h1>
+
+        <div class="input-row">
+            <input type="text" id="itemInput" placeholder="Enter item...">
+            <button type="button" id="addBtn">Add</button>
+        </div>
+
+        <button type="button" id="removeBtn">Remove Last</button>
+
+        <ul id="itemList"></ul>
+    </div>
+
+    <div class="mode">
+        <button type="button" class="btnMode">Light</button>
+    </div>
+
+    <script>
+        const addBtn = document.querySelector("#addBtn");
+        const removeBtn = document.querySelector("#removeBtn");
+        const text = document.querySelector("#itemInput");
+        const itemList = document.querySelector("#itemList");
+        const btnMode = document.querySelector(".btnMode");
+
+        function addFn() {
+            const cleanText = text.value.trim();
+            if (cleanText.length > 0) {
+                const li = document.createElement("li");
+                li.textContent = cleanText;
+                itemList.append(li);
+                text.value = "";
+            }
+        }
+
+        addBtn.addEventListener("click", addFn);
+
+        removeBtn.addEventListener("click", function () {
+            if (itemList.lastElementChild) {
+                itemList.lastElementChild.remove();
+            }
+        });
+
+        btnMode.addEventListener("click", function () {
+            const isDark = document.body.classList.toggle("darkbody");
+            btnMode.textContent = isDark ? "Dark" : "Light";
+        });
+    </script>
+</body>
+</html>
