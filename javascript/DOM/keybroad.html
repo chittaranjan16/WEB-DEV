@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press Keys</title>
+
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body{
+                width: 100%;
+                height: 100%;
+        }
+
+        .main{
+            width: 100%;
+            min-height: 100vh;
+            background-color: rgb(22, 22, 22);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        h1{
+            font-size: 20vw;
+            color: rgb(34, 34, 34);
+            font-weight: 600;
+            letter-spacing:-4vh;
+        }
+        
+    </style>
+
+</head>
+<body>
+    <div class="main">
+        <h1>press</h1>
+    </div>
+    
+
+    <script>
+        let text1 = document.querySelector("h1")
+        
+        window.addEventListener("keydown", function(dat){
+            if(dat.key === " "){
+                text1.textContent="space";
+            }
+            else{
+                text1.textContent=dat.key;
+            }
+            
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      
+      'use strict'
+      let user = {
+        name: "Rick",
+        age: 30,
+        greet: function () {
+          console.log("Hello, " + this.name);
+        },
+      };
+      user.greet();
+
+      let user1 = {
+        name: "Rick",
+        age: 30,
+        greet: () => {
+          console.log("Hello, " + this.name);
+        },
+      };
+      user1.greet();
+
+    </script>
+  </body>

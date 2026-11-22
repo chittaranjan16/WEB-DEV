@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio | Developer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="#" class="logo">Portfolio<span>.</span></a>
+
+        <div class="navlinks">
+            <a href="#work">Work</a>
+            <a href="#" data-open="about">About</a>
+            <a href="#" data-open="contact">Contact</a>
+        </div>
+
+        <a href="assets/resume.pdf" target="_blank"
+           class="resume-btn">
+            Resume <span>↗</span>
+        </a>
+
+    </nav>
+
+
+    <!-- BENTO GRID -->
+    <main class="boxMain">
+
+        <!-- HERO -->
+        <section class="box box1">
+
+            <div class="eyebrow">PORTFOLIO / 2026</div>
+
+            <div class="hero-content">
+
+                <p class="hero-label">FULL STACK DEVELOPER</p>
+
+                <h1>
+                    Building digital experiences.
+                    <span>Creating technology with purpose and curiosity.</span>
+                </h1>
+
+                <button class="explore-btn" id="exploreBtn">
+                    Explore <span>↘</span>
+                </button>
+
+            </div>
+
+            <div class="card-bottom">
+                <span>BASED IN INDIA</span>
+                <span>AVAILABLE FOR OPPORTUNITIES</span>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="box box2 interactive-card"
+                 data-open="about" tabindex="0" role="button"
+                 aria-label="Expand About section">
+
+            <div>
+                <div class="minitext">01 / ABOUT</div>
+
+                <h2 class="card-heading">
+                    Developer | Active Learner | Problem Solver.
+                </h2>
+            </div>
+
+            <div class="card-bottom">
+                <span>A little more about me</span>
+                <span class="arrow">↗</span>
+            </div>
+
+        </section>
+
+
+        <!-- TECH STACK FLIP CARD -->
+        <section class="box box3 flip-card" id="techCard"
+                 tabindex="0" role="button"
+                 aria-label="Flip to view technology skills">
+
+            <div class="flip-inner">
+
+                <!-- FRONT -->
+                <div class="flip-front">
+
+                    <div class="card-icon">▥</div>
+
+                    <div>
+                        <h2 class="card-heading">Tech Stack.</h2>
+                        <span class="small-hint">CLICK TO EXPLORE ↗</span>
+                    </div>
+
+                </div>
+
+                <!-- BACK -->
+                <div class="flip-back">
+
+                    <div class="minitext">MY TOOLKIT</div>
+
+                    <div class="skill-group">
+                        <span>FRONTEND</span>
+                        <p>HTML · CSS · JavaScript · React</p>
+                    </div>
+
+                    <div class="skill-group">
+                        <span>BACKEND</span>
+                        <p>Java · Spring Boot · REST API</p>
+                    </div>
+
+                    <div class="skill-group">
+                        <span>DATABASE</span>
+                        <p>MySQL · SQL</p>
+                    </div>
+
+                    <div class="skill-group">
+                        <span>TOOLS</span>
+                        <p>Git · GitHub · VS Code</p>
+                    </div>
+
+                    <span class="small-hint">CLICK TO FLIP BACK ↗</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONNECT -->
+        <section class="box box4 interactive-card"
+                 data-open="contact" tabindex="0" role="button"
+                 aria-label="Expand contact information">
+
+            <div class="card-icon">↗</div>
+
+            <div>
+                <h2 class="card-heading">Let's Connect.</h2>
+                <span class="small-hint">HAVE A PROJECT IN MIND?</span>
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+        <section class="box box5 interactive-card"
+                 id="work" data-open="projects"
+                 tabindex="0" role="button"
+                 aria-label="Expand featured projects">
+
+            <div>
+                <div class="minitext">02 / SELECTED WORK</div>
+
+                <h2 class="card-heading">
+                    Featured Projects
+                </h2>
+            </div>
+
+            <div class="card-bottom">
+                <span>Java · React · MySQL</span>
+                <span class="arrow">↗</span>
+            </div>
+
+        </section>
+
+
+        <!-- STORY -->
+        <section class="box box6 interactive-card"
+                 data-open="story" tabindex="0" role="button"
+                 aria-label="Expand developer journey">
+
+            <div>
+                <div class="minitext">03 / MY STORY</div>
+
+                <h2 class="card-heading">My Developer Journey</h2>
+            </div>
+
+            <div class="card-bottom">
+                <span>Learning · Building · Growing</span>
+                <span class="arrow">↗</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div>© 2026 Portfolio. All rights reserved.</div>
+
+        <div class="footerlink">
+            <a href="https://github.com/" target="_blank">Github</a>
+            <a href="#" data-open="contact">LinkedIn</a>
+            <a href="mailto:yourmail@example.com">Email</a>
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- EXPANDABLE MODAL -->
+<div class="modal-overlay" id="modalOverlay"
+     aria-hidden="true">
+
+    <section class="modal-panel"
+             id="modalPanel"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modalTitle"
+             tabindex="-1">
+
+        <button class="close-modal" id="closeModal"
+                aria-label="Close panel">
+            ×
+        </button>
+
+        <div class="modal-content">
+
+            <div class="minitext" id="modalLabel">
+                01 / ABOUT
+            </div>
+
+            <h2 id="modalTitle">About Me</h2>
+
+            <div id="modalBody"></div>
+
+        </div>
+
+        <div class="modal-footer">
+            <span>PORTFOLIO / 2026</span>
+            <span>THANKS FOR VISITING ↗</span>
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

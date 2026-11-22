@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 - JavaScript Arrays</title>
+<script>
+const fruits = ["Apple", "Mango", "Banana"];
+console.log(fruits[0]);
+console.log(fruits[fruits.length - 1]);
+fruits.push("Grapes");
+fruits.pop();
+fruits.unshift("Pineapple");
+fruits.shift();
+for (const fruit of fruits) console.log(fruit);
+</script>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: 25px auto; padding: 0 20px; color: #222; background: #fff; }
+h1 { color: #1f4e79; border-bottom: 2px solid #1f4e79; padding-bottom: 8px; }
+h2 { color: #285f8f; margin-top: 28px; }
+p { margin: 8px 0; }
+pre { background: #f4f4f4; border: 1px solid #ddd; border-radius: 5px; padding: 12px; overflow-x: auto; }
+code { font-family: Consolas, monospace; color: #a31515; }
+pre code { color: #222; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+</style>
+</head>
+<body>
+<h1>10 - JavaScript Arrays</h1>
+
+<h2>1. Array Introduction</h2>
+<p><strong>Definition:</strong> An array is an ordered collection used to store multiple values in a single variable.</p>
+<p><strong>Why use arrays?</strong> To organize related data and easily access, update and process collections of values.</p>
+<p>1. Array indexes start from <code>0</code>.</p>
+<p>2. Arrays can store different data types.</p>
+<p>3. Arrays are dynamic; their size can grow or shrink.</p>
+<p>4. Arrays are objects, so <code>typeof []</code> returns <code>"object"</code>. Use <code>Array.isArray()</code> to check an array.</p>
+<pre><code>const values = [10, "Hello", true, null];
+console.log(typeof values);       // object
+console.log(Array.isArray(values)); // true</code></pre>
+
+<h2>2. Creating Arrays</h2>
+<p><strong>Array literal (recommended):</strong></p>
+<pre><code>const numbers = [10, 20, 30, 40];
+const names = ["Asha", "Ravi", "Sam"];
+const emptyArray = [];</code></pre>
+<p><strong>Array constructor:</strong></p>
+<pre><code>const nums = new Array(10, 20, 30);
+console.log(nums); // [10, 20, 30]</code></pre>
+<p><strong>Important:</strong> A single numeric argument creates that many empty slots, not an array containing that number.</p>
+<pre><code>const a = new Array(5); // 5 empty slots
+const b = [5];          // one element: 5</code></pre>
+<p>Prefer <code>[]</code> for normal array creation because it is simpler and avoids constructor confusion.</p>
+
+<h2>3. Accessing and Updating Elements</h2>
+<p>Use the element's index inside square brackets.</p>
+<pre><code>const colors = ["Red", "Green", "Blue"];
+console.log(colors[0]); // Red
+console.log(colors[1]); // Green
+console.log(colors[2]); // Blue</code></pre>
+<p><strong>Last element:</strong> Use <code>array[array.length - 1]</code>.</p>
+<pre><code>console.log(colors[colors.length - 1]); // Blue</code></pre>
+<p><strong>Update an element:</strong></p>
+<pre><code>colors[1] = "Yellow";
+console.log(colors); // ["Red", "Yellow", "Blue"]</code></pre>
+<p>Reading a missing index normally returns <code>undefined</code>. Assigning to an index beyond the end can create empty slots and increase <code>length</code>.</p>
+
+<h2>4. Array Properties</h2>
+<p><strong>length:</strong> Returns the number of array slots/elements.</p>
+<pre><code>const numbers = [10, 20, 30, 40];
+console.log(numbers.length); // 4
+console.log(numbers[numbers.length - 1]); // 40</code></pre>
+<p>Reducing <code>length</code> removes elements from the end. Increasing it creates empty slots.</p>
+<pre><code>let items = [1, 2, 3, 4];
+items.length = 2;
+console.log(items); // [1, 2]
+items.length = 4; // adds empty slots</code></pre>
+<p><strong>Remember:</strong> For a normal dense array, the last index is <code>length - 1</code>.</p>
+
+<h2>5. Common Array Methods</h2>
+<table>
+<tr><th>Method</th><th>Purpose</th><th>Changes original?</th></tr>
+<tr><td><code>push()</code></td><td>Adds element(s) at the end</td><td>Yes</td></tr>
+<tr><td><code>pop()</code></td><td>Removes the last element</td><td>Yes</td></tr>
+<tr><td><code>unshift()</code></td><td>Adds element(s) at the beginning</td><td>Yes</td></tr>
+<tr><td><code>shift()</code></td><td>Removes the first element</td><td>Yes</td></tr>
+<tr><td><code>includes(value)</code></td><td>Checks whether a value exists</td><td>No</td></tr>
+<tr><td><code>indexOf(value)</code></td><td>Returns first matching index, or -1</td><td>No</td></tr>
+<tr><td><code>slice(start, end)</code></td><td>Returns a portion; end is excluded</td><td>No</td></tr>
+<tr><td><code>splice(start, count, ...items)</code></td><td>Adds, removes or replaces elements</td><td>Yes</td></tr>
+<tr><td><code>join(separator)</code></td><td>Combines elements into a string</td><td>No</td></tr>
+<tr><td><code>reverse()</code></td><td>Reverses element order</td><td>Yes</td></tr>
+<tr><td><code>sort()</code></td><td>Sorts elements</td><td>Yes</td></tr>
+</table>
+<p><strong>Examples:</strong></p>
+<pre><code>const nums = [10, 20, 30, 40];
+console.log(nums.includes(20)); // true
+console.log(nums.indexOf(30)); // 2
+console.log(nums.slice(1, 3)); // [20, 30]
+console.log(nums.join("-")); // "10-20-30-40"
+
+nums.splice(1, 1); // removes 1 item at index 1
+console.log(nums); // [10, 30, 40]</code></pre>
+<p><strong>slice() vs splice():</strong> <code>slice()</code> returns a portion without changing the original array. <code>splice()</code> changes the original array.</p>
+<p><strong>Numeric sorting:</strong> Default <code>sort()</code> sorts values as strings. Use a compare function for numbers.</p>
+<pre><code>const values = [40, 5, 100, 25];
+values.sort((a, b) =&gt; a - b);
+console.log(values); // [5, 25, 40, 100]</code></pre>
+
+<h2>6. Adding and Removing Elements</h2>
+<p><strong>push():</strong> Adds at the end and returns the new array length.</p>
+<pre><code>let fruits = ["Apple", "Mango"];
+fruits.push("Banana");
+console.log(fruits); // ["Apple", "Mango", "Banana"]</code></pre>
+<p><strong>pop():</strong> Removes and returns the last element.</p>
+<pre><code>let fruits = ["Apple", "Mango", "Banana"];
+let removed = fruits.pop();
+console.log(removed); // Banana</code></pre>
+<p><strong>unshift():</strong> Adds at the beginning and returns the new array length.</p>
+<pre><code>let fruits = ["Mango", "Banana"];
+fruits.unshift("Apple");
+console.log(fruits); // ["Apple", "Mango", "Banana"]</code></pre>
+<p><strong>shift():</strong> Removes and returns the first element.</p>
+<pre><code>let fruits = ["Apple", "Mango", "Banana"];
+let removed = fruits.shift();
+console.log(removed); // Apple</code></pre>
+<p><strong>splice():</strong> Add, remove or replace elements at a specific index.</p>
+<pre><code>let numbers = [10, 20, 40];
+numbers.splice(2, 0, 30); // insert 30 at index 2
+console.log(numbers); // [10, 20, 30, 40]
+numbers.splice(1, 1); // remove 1 item at index 1
+console.log(numbers); // [10, 30, 40]</code></pre>
+<p><strong>Quick rule:</strong> <code>push()</code>/<code>pop()</code> work at the end; <code>unshift()</code>/<code>shift()</code> work at the beginning.</p>
+
+<h2>7. Iterating Through an Array</h2>
+<p><strong>for loop:</strong></p>
+<pre><code>const marks = [80, 75, 90];
+for (let i = 0; i &lt; marks.length; i++) {
+    console.log(marks[i]);
+}</code></pre>
+<p><strong>for...of:</strong> Directly gives each value.</p>
+<pre><code>for (const mark of marks) {
+    console.log(mark);
+}</code></pre>
+<p><strong>forEach():</strong> Calls a callback for each existing element.</p>
+<pre><code>marks.forEach(function(mark, index) {
+    console.log(index, mark);
+});</code></pre>
+
+<h2>8. Practical Array Programs</h2>
+<p><strong>Program 1: Sum of array elements</strong></p>
+<pre><code>const numbers = [10, 20, 30, 40];
+let sum = 0;
+for (let i = 0; i &lt; numbers.length; i++) {
+    sum += numbers[i];
+}
+console.log(sum); // 100</code></pre>
+<p><strong>Program 2: Find the largest element</strong></p>
+<pre><code>const numbers = [12, 45, 7, 89, 23];
+let largest = numbers[0];
+for (let i = 1; i &lt; numbers.length; i++) {
+    if (numbers[i] &gt; largest) largest = numbers[i];
+}
+console.log(largest); // 89</code></pre>
+<p><strong>Program 3: Count even and odd numbers</strong></p>
+<pre><code>const numbers = [1, 2, 3, 4, 5, 6];
+let even = 0, odd = 0;
+for (const num of numbers) {
+    if (num % 2 === 0) even++;
+    else odd++;
+}
+console.log("Even:", even); // 3
+console.log("Odd:", odd);   // 3</code></pre>
+<p><strong>Program 4: Search for an element</strong></p>
+<pre><code>const numbers = [10, 20, 30, 40];
+const target = 30;
+let found = false;
+for (const num of numbers) {
+    if (num === target) {
+        found = true;
+        break;
+    }
+}
+console.log(found ? "Found" : "Not Found");</code></pre>
+
+<h2>9. Important Points &amp; Common Mistakes</h2>
+<p>1. Array indexing starts from <code>0</code>, not <code>1</code>.</p>
+<p>2. Use <code>length - 1</code> for the last valid index of a normal dense array.</p>
+<p>3. Use <code>Array.isArray()</code> to check whether a value is an array.</p>
+<p>4. <code>push()</code>, <code>pop()</code>, <code>shift()</code>, <code>unshift()</code> and <code>splice()</code> modify the original array.</p>
+<p>5. <code>slice()</code> does not modify the original array; <code>splice()</code> does.</p>
+<p>6. <code>pop()</code> and <code>shift()</code> return the removed element.</p>
+<p>7. <code>push()</code> and <code>unshift()</code> return the new array length.</p>
+<p>8. Default <code>sort()</code> is not numeric sorting; provide a compare function for numbers.</p>
+<p>9. An array declared with <code>const</code> can still have its elements changed; <code>const</code> prevents reassignment of the variable, not mutation of the array.</p>
+
+<h2>10. Practice Questions (Try Without Solutions)</h2>
+<p><strong>Basic:</strong></p>
+<p>1. Create an array of five numbers and print all elements.</p>
+<p>2. Print the first and last elements of an array.</p>
+<p>3. Find the length of an array.</p>
+<p>4. Add two elements at the end and remove the last element.</p>
+<p>5. Add an element at the beginning and remove the first element.</p>
+<p><strong>Intermediate:</strong></p>
+<p>6. Find the sum and average of array elements.</p>
+<p>7. Find the largest and smallest elements.</p>
+<p>8. Count even and odd numbers in an array.</p>
+<p>9. Search for a value and return its index.</p>
+<p>10. Reverse an array without using <code>reverse()</code>.</p>
+<p>11. Remove an element from a given index using <code>splice()</code>.</p>
+<p>12. Create a new array containing a selected range using <code>slice()</code>.</p>
+
+<h2>11. Quick Revision</h2>
+<p><strong>Array:</strong> Ordered collection of values.</p>
+<p><strong>Index:</strong> Position of an element, starting from 0.</p>
+<p><strong>length:</strong> Number of array slots/elements.</p>
+<p><strong>push / pop:</strong> Add/remove at the end.</p>
+<p><strong>unshift / shift:</strong> Add/remove at the beginning.</p>
+<p><strong>slice:</strong> Returns a portion; original array remains unchanged.</p>
+<p><strong>splice:</strong> Adds, removes or replaces elements in the original array.</p>
+<p><strong>includes:</strong> Checks whether a value exists.</p>
+<p><strong>indexOf:</strong> Finds the first matching index.</p>
+<p><strong>for...of:</strong> Iterates through array values.</p>
+</body>
+</html>

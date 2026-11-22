@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 - DOM Creating &amp; Removing Elements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #475569;
+            font-size: 1.05rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        p {
+            margin-bottom: 0.75rem;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            font-size: 0.92rem;
+            margin: 0.75rem 0 1rem;
+        }
+
+        code {
+            font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        .info-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.85rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #1d4ed8;
+        }
+
+        .sandbox {
+            background-color: #fefce8;
+            border: 1px dashed #eab308;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .sandbox-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #854d0e;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .sandbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .sandbox-card {
+            background: #ffffff;
+            border: 1px solid #fde047;
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+        }
+
+        .sandbox-card ul {
+            margin-left: 1.25rem;
+            margin-bottom: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.1rem;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .mistake-item {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 0.75rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 0.75rem;
+        }
+
+        .revision-box {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .revision-box h2 {
+            color: #38bdf8;
+            border-bottom-color: #334155;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>05 - DOM Creating &amp; Removing Elements</h1>
+            <p class="subtitle">JavaScript can create new HTML elements, add them to the page, and remove existing elements using DOM methods.</p>
+        </header>
+
+        <section>
+            <h2>Live Sample HTML (Open DevTools Console to Test)</h2>
+            <p>Sample elements are ready below so you can test adding and removing nodes right in the browser console (<code>F12</code>):</p>
+
+            <div class="sandbox">
+                <div class="sandbox-title">Live DOM Elements</div>
+                <div class="sandbox-grid">
+                    <div class="sandbox-card">
+                        <ul id="list">
+                            <li>Apple</li>
+                            <li>Mango</li>
+                        </ul>
+                    </div>
+                    <div class="sandbox-card">
+                        <div id="container"><em>Empty #container ready</em></div>
+                    </div>
+                </div>
+            </div>
+
+            <pre><code>&lt;ul id="list"&gt;
+    &lt;li&gt;Apple&lt;/li&gt;
+    &lt;li&gt;Mango&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div id="container"&gt;&lt;/div&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>1. createElement()</h2>
+            <ul>
+                <li>Creates a new HTML element.</li>
+                <li>The element is created in memory; it is not visible on the page until it is inserted into the DOM.</li>
+            </ul>
+            <pre><code>// Syntax
+document.createElement("tagName");
+
+// Example
+const heading = document.createElement("h2");
+heading.textContent = "Hello JavaScript";</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Pass the tag name without angle brackets.</li>
+                    <li>Set text, attributes or classes before inserting if needed.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. append()</h2>
+            <p>Adds one or more nodes or text strings at the <strong>END</strong> of a parent element.</p>
+            <pre><code>// Syntax
+parent.append(node);
+parent.append("text", anotherNode);
+
+// Example
+const container = document.getElementById("container");
+const paragraph = document.createElement("p");
+
+paragraph.textContent = "This is a new paragraph.";
+container.append(paragraph);</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Can append multiple nodes or strings in one call.</li>
+                    <li>Can append plain text directly.</li>
+                    <li>Does not return the inserted node (returns <code>undefined</code>).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. appendChild()</h2>
+            <p>Adds a single node at the <strong>END</strong> of a parent element.</p>
+            <pre><code>// Syntax
+parent.appendChild(childNode);
+
+// Example
+const list = document.getElementById("list");
+const item = document.createElement("li");
+
+item.textContent = "Banana";
+list.appendChild(item);</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Accepts one Node, not a plain text string.</li>
+                    <li>Returns the appended node.</li>
+                    <li>If the node is already in the DOM, it is moved from its old position; it is not copied.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. prepend()</h2>
+            <p>Adds one or more nodes or text strings at the <strong>BEGINNING</strong> of a parent.</p>
+            <pre><code>// Syntax
+parent.prepend(node);
+
+// Example
+const list = document.getElementById("list");
+const firstItem = document.createElement("li");
+
+firstItem.textContent = "Pineapple";
+list.prepend(firstItem);</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Inserts content before the parent's existing first child.</li>
+                    <li>Can accept multiple nodes or strings.</li>
+                    <li>Returns <code>undefined</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. remove()</h2>
+            <p>Removes an element from the DOM.</p>
+            <pre><code>// Syntax
+element.remove();
+
+// Example
+const item = document.querySelector("li");
+item.remove();</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Call <code>remove()</code> on the element that should be removed.</li>
+                    <li>No parent reference is required.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. removeChild()</h2>
+            <p>Removes a specified child node from its parent.</p>
+            <pre><code>// Syntax
+parent.removeChild(childNode);
+
+// Example
+const list = document.getElementById("list");
+const firstItem = list.firstElementChild;
+
+if (firstItem) {
+    list.removeChild(firstItem);
+}</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>The node must be a child of the specified parent.</li>
+                    <li>Returns the removed node.</li>
+                    <li>If it is not a child of that parent, a <code>NotFoundError</code> is thrown.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. append() vs appendChild()</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>append()</h3>
+                    <ul>
+                        <li>Can add multiple nodes and text strings.</li>
+                        <li>Returns <code>undefined</code>.</li>
+                        <li>Modern, flexible method.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>appendChild()</h3>
+                    <ul>
+                        <li>Adds one Node only.</li>
+                        <li>Returns the appended node.</li>
+                        <li>Useful when you need the inserted node as the return value.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. remove() vs removeChild()</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>remove()</h3>
+                    <ul>
+                        <li>Called directly on the element to remove it.</li>
+                        <li>Does not require a parent reference.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>removeChild()</h3>
+                    <ul>
+                        <li>Called on the parent and passed the child to remove.</li>
+                        <li>Returns the removed child node.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Complete Practical Example</h2>
+            <pre><code>&lt;!-- HTML --&gt;
+&lt;ul id="tasks"&gt;
+    &lt;li&gt;Learn HTML&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button id="addBtn"&gt;Add Task&lt;/button&gt;
+&lt;button id="removeBtn"&gt;Remove Last Task&lt;/button&gt;
+
+// JavaScript
+const tasks = document.getElementById("tasks");
+const addBtn = document.getElementById("addBtn");
+const removeBtn = document.getElementById("removeBtn");
+
+addBtn.addEventListener("click", function() {
+    const newTask = document.createElement("li");
+    newTask.textContent = "Learn JavaScript";
+    tasks.append(newTask);
+});
+
+removeBtn.addEventListener("click", function() {
+    const lastTask = tasks.lastElementChild;
+
+    if (lastTask) {
+        lastTask.remove();
+    }
+});</code></pre>
+        </section>
+
+        <section>
+            <h2>10. Common Mistakes</h2>
+            <div class="mistake-item">
+                <strong>1.</strong> Creating an element does not automatically add it to the page. Use <code>append()</code>, <code>appendChild()</code> or <code>prepend()</code> to insert it.
+            </div>
+            <div class="mistake-item">
+                <strong>2.</strong> Use <code>textContent</code> for plain text: <code>item.textContent = "New item";</code>
+            </div>
+            <div class="mistake-item">
+                <strong>3.</strong> <code>appendChild()</code> accepts a Node, not a plain string. Use <code>append("Hello")</code> or create a text node.
+            </div>
+            <div class="mistake-item">
+                <strong>4.</strong> <code>append()</code> and <code>prepend()</code> return <code>undefined</code>. <code>appendChild()</code> returns the inserted node.
+            </div>
+            <div class="mistake-item">
+                <strong>5.</strong> <code>removeChild()</code> must be called on the actual parent of that child.
+            </div>
+            <div class="mistake-item">
+                <strong>6.</strong> Appending an existing node moves it; it does not create a copy. Use <code>cloneNode()</code> when you need a copy.
+            </div>
+            <div class="mistake-item">
+                <strong>7.</strong> Check that a child exists before removing it to avoid errors.
+            </div>
+        </section>
+
+        <section>
+            <h2>11. Practice Tasks</h2>
+            <ol>
+                <li>Create an <code>h1</code> element and add text using <code>textContent</code>.</li>
+                <li>Append a paragraph inside a <code>div</code>.</li>
+                <li>Create three <code>li</code> elements and append them to a <code>ul</code>.</li>
+                <li>Add a new item at the beginning using <code>prepend()</code>.</li>
+                <li>Add two elements in one <code>append()</code> call.</li>
+                <li>Remove an element using <code>remove()</code>.</li>
+                <li>Select the last child and remove it using <code>removeChild()</code>.</li>
+                <li>Build a button that adds a new list item on every click.</li>
+                <li>Build a button that removes the first list item.</li>
+                <li>Create a simple dynamic shopping list.</li>
+            </ol>
+        </section>
+
+        <section class="revision-box">
+            <h2>Quick Revision</h2>
+            <pre><code>createElement("tag") -&gt; creates an element (not yet inserted)
+append()             -&gt; inserts nodes/text at the end
+appendChild()        -&gt; inserts one node at the end
+prepend()            -&gt; inserts nodes/text at the beginning
+remove()             -&gt; removes the element itself
+removeChild(child)   -&gt; parent removes the specified child</code></pre>
+        </section>
+    </div>
+
+    <script>
+        /*
+        OPTIONAL TEST CODE
+        Add the sample HTML elements to your page, then uncomment this code.
+        */
+
+        // const container = document.getElementById("container");
+
+        // const heading = document.createElement("h2");
+        // heading.textContent = "Created with JavaScript";
+        // container.append(heading);
+
+        // const paragraph = document.createElement("p");
+        // paragraph.textContent = "This is a new paragraph.";
+        // container.appendChild(paragraph);
+
+        // const firstItem = document.createElement("li");
+        // firstItem.textContent = "First item";
+        // document.getElementById("list").prepend(firstItem);
+
+        // firstItem.remove();
+
+        // const list = document.getElementById("list");
+        // if (list.firstElementChild) {
+        //     list.removeChild(list.firstElementChild);
+        // }
+    </script>
+</body>
+</html>

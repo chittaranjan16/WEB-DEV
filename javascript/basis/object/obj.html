@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+        let obj = {
+            Sname:"sam",
+            Sage:23,
+            isEnrolled:true
+        }
+        console.log(obj.Sname , obj.Sage , obj.isEnrolled)
+
+
+
+        let location1 = {
+            city:"banglore",
+            coordinates:{
+                lat:23.3,
+                lng:77.4,
+            }
+        }
+        console.log(location1.city)
+        console.log(location1.coordinates.lat)
+
+        //it is used to prevent error if variables name get changed or wrong
+        console.log(location1?.coordinatesssss?.lat)
+
+
+
+        //destructureing  -  helps to avoid writting long (location1?.coordinatesssss?.lat) repeated by storing it 
+        const user = {
+            firstname:"harsh",
+            address:{
+                city:"banglore"
+            }
+        }
+
+        let {firstname} = user;
+        let {city} = user.address;
+
+        console.log(firstname)
+        console.log(city)
+
+
+        //to print obj properties 
+        for(let key in user){
+            console.log(key);
+        }
+
+        //to print key:value pairs
+        
+        console.log(Object.entries(user))
+        console.log(Object.entries(obj))
+
+
+        let original = {a:2 , b:10};
+        let copy = {...original};
+         
+
+        //deep cloning 
+        // is used to copy because if there is a nested object then 
+        // if change value of nested prop in copy the it will affect original too
+
+        //for that we use JSON.stringify()  - it create string and 
+        // JSON.parse() it converts back to original object
+
+
+        //example
+        const obj2 = {
+            value1:"abc",
+
+            value2:{
+                val:"def",
+                val2:"ghi"
+            }
+        }
+
+        const obj2Copy= {...obj2}  // it will change value of orignal nested val and val2 if we change here
+
+        
+        obj2Copy.value2.val="new value"    // see its affect orginal too
+        console.log(obj2Copy.value2.val)
+        console.log(obj2.value2.val)
+
+
+        //to overcome these 
+        let Copyobj2= JSON.parse(JSON.stringify(obj2));
+        Copyobj2.value2.val="xyz"
+        console.log(Copyobj2.value2.val)
+        console.log(obj2.value2.val)            //not affecting
+
+    </script>
+</head>
+<body>
+    <h1>object</h1>
+</body>
+</html>

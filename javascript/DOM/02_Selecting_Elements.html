@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 - DOM Selecting Elements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #475569;
+            font-size: 1.05rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        p {
+            margin-bottom: 0.75rem;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            font-size: 0.92rem;
+            margin: 0.75rem 0 1rem;
+        }
+
+        code {
+            font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        .note-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.85rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .note-box strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #1d4ed8;
+        }
+
+        .sandbox {
+            background-color: #fefce8;
+            border: 1px dashed #eab308;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .sandbox-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #854d0e;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .sandbox .box {
+            display: inline-block;
+            background: #fef08a;
+            padding: 0.4rem 0.8rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0 1.5rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .mistake-item {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 0.75rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 0.75rem;
+        }
+
+        .revision-box {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .revision-box h2 {
+            color: #38bdf8;
+            border-bottom-color: #334155;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>02 - DOM Selecting Elements</h1>
+            <p class="subtitle">The Document Object Model represents an HTML page as a tree of objects. JavaScript uses the DOM to select and work with HTML elements.</p>
+        </header>
+
+        <section>
+            <h2>Live Sample HTML (Open DevTools Console to Test)</h2>
+            <p>These live elements are embedded right on this page so you can open your browser console (<code>F12</code>) and test all selectors immediately:</p>
+            
+            <div class="sandbox">
+                <div class="sandbox-title">Live DOM Elements</div>
+                <div id="message">Hello DOM</div>
+                <p class="info">First paragraph</p>
+                <p class="info">Second paragraph</p>
+                <h3>First sub-heading (Sample)</h3>
+                <div class="box">Box One</div>
+                <div class="box">Box Two</div>
+            </div>
+
+            <pre><code>&lt;div id="message"&gt;Hello DOM&lt;/div&gt;
+&lt;p class="info"&gt;First paragraph&lt;/p&gt;
+&lt;p class="info"&gt;Second paragraph&lt;/p&gt;
+&lt;h2&gt;First heading&lt;/h2&gt;
+&lt;h2&gt;Second heading&lt;/h2&gt;
+&lt;div class="box"&gt;Box One&lt;/div&gt;
+&lt;div class="box"&gt;Box Two&lt;/div&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>1. getElementById()</h2>
+            <p>Selects one element by its <code>id</code>. Returns the element or <code>null</code>.</p>
+            <pre><code>// Syntax
+document.getElementById("idName");
+
+// Example
+const message = document.getElementById("message");
+console.log(message.textContent);</code></pre>
+            <div class="note-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Do not use <code>#</code> before the id.</li>
+                    <li>An id should be unique in the document.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. querySelector()</h2>
+            <p>Selects the <strong>FIRST</strong> element matching a CSS selector. Returns the element or <code>null</code>.</p>
+            <pre><code>// Syntax
+document.querySelector("CSS selector");
+
+// Examples
+const byId = document.querySelector("#message");
+const byClass = document.querySelector(".info");
+const byTag = document.querySelector("h2");</code></pre>
+            <div class="note-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li><code>#</code> selects an id.</li>
+                    <li><code>.</code> selects a class.</li>
+                    <li>A tag name selects that type of element.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. querySelectorAll()</h2>
+            <p>Selects <strong>ALL</strong> elements matching a CSS selector. Returns a static <code>NodeList</code>.</p>
+            <pre><code>// Syntax
+document.querySelectorAll("CSS selector");
+
+// Example
+const paragraphs = document.querySelectorAll(".info");
+
+paragraphs.forEach(function(element) {
+    console.log(element.textContent);
+});
+
+// Access by index
+console.log(paragraphs[0]);
+console.log(paragraphs[1]);</code></pre>
+            <div class="note-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>It returns a <code>NodeList</code>, not an <code>HTMLCollection</code>.</li>
+                    <li>The NodeList is <strong>static</strong>: it does not automatically update when matching elements are later added or removed.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. getElementsByClassName()</h2>
+            <p>Selects all elements with the given class name. Returns a live <code>HTMLCollection</code>.</p>
+            <pre><code>// Syntax
+document.getElementsByClassName("className");
+
+// Example
+const boxes = document.getElementsByClassName("box");
+
+console.log(boxes.length);
+console.log(boxes[0].textContent);
+
+for (let i = 0; i &lt; boxes.length; i++) {
+    console.log(boxes[i].textContent);
+}</code></pre>
+            <div class="note-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Do not use <code>.</code> before the class name.</li>
+                    <li>The HTMLCollection is <strong>live</strong> and reflects matching DOM changes.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. getElementsByTagName()</h2>
+            <p>Selects all elements with the given tag name. Returns a live <code>HTMLCollection</code>.</p>
+            <pre><code>// Syntax
+document.getElementsByTagName("tagName");
+
+// Example
+const headings = document.getElementsByTagName("h2");
+
+console.log(headings.length);
+console.log(headings[0].textContent);</code></pre>
+            <div class="note-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Use the tag name without angle brackets.</li>
+                    <li>The HTMLCollection is <strong>live</strong>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Return Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>getElementById("id")</code></td>
+                        <td>Selects one element by id</td>
+                        <td>Element or <code>null</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>querySelector("selector")</code></td>
+                        <td>Selects the first CSS selector match</td>
+                        <td>Element or <code>null</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>querySelectorAll("selector")</code></td>
+                        <td>Selects all CSS selector matches</td>
+                        <td>Static <code>NodeList</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>getElementsByClassName("class")</code></td>
+                        <td>Selects elements by class</td>
+                        <td>Live <code>HTMLCollection</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>getElementsByTagName("tag")</code></td>
+                        <td>Selects elements by tag</td>
+                        <td>Live <code>HTMLCollection</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>7. NodeList vs HTMLCollection</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>NodeList</h3>
+                    <ul>
+                        <li>Returned by <code>querySelectorAll()</code>.</li>
+                        <li><strong>Static:</strong> does not automatically reflect later DOM changes.</li>
+                        <li>Supports <code>forEach()</code> in modern browsers.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>HTMLCollection</h3>
+                    <ul>
+                        <li>Returned by <code>getElementsByClassName()</code> and <code>getElementsByTagName()</code>.</li>
+                        <li><strong>Live:</strong> reflects relevant DOM changes automatically.</li>
+                        <li>Use a <code>for</code> loop to iterate through it.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Common Mistakes</h2>
+            <div class="mistake-item">
+                <strong>1.</strong> <code>getElementById("#message")</code> is incorrect. &rarr; <strong>Correct:</strong> <code>getElementById("message")</code>
+            </div>
+            <div class="mistake-item">
+                <strong>2.</strong> <code>getElementsByClassName(".info")</code> is incorrect. &rarr; <strong>Correct:</strong> <code>getElementsByClassName("info")</code>
+            </div>
+            <div class="mistake-item">
+                <strong>3.</strong> <code>getElementsByTagName("&lt;p&gt;")</code> is incorrect. &rarr; <strong>Correct:</strong> <code>getElementsByTagName("p")</code>
+            </div>
+            <div class="mistake-item">
+                <strong>4.</strong> <code>querySelector()</code> returns only the first matching element. Use <code>querySelectorAll()</code> to get all matches.
+            </div>
+            <div class="mistake-item">
+                <strong>5.</strong> A selector may return <code>null</code> or an empty collection. Check before accessing properties such as <code>textContent</code>.
+            </div>
+            <div class="mistake-item">
+                <strong>6.</strong> Run selection code after the HTML is parsed. One option is to load the file with <code>defer</code>: <code>&lt;script src="DOM_Selecting_Elements.js" defer&gt;&lt;/script&gt;</code>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Practice Tasks</h2>
+            <ol>
+                <li>Select the element with id <code>"title"</code> using <code>getElementById()</code>.</li>
+                <li>Select the first element with class <code>"card"</code> using <code>querySelector()</code>.</li>
+                <li>Select all paragraph elements using <code>querySelectorAll()</code>.</li>
+                <li>Select all elements with class <code>"product"</code> using <code>getElementsByClassName()</code>.</li>
+                <li>Select all list items using <code>getElementsByTagName()</code>.</li>
+                <li>Print the text of every element returned by <code>querySelectorAll()</code>.</li>
+                <li>Compare the result types of <code>querySelectorAll()</code> and <code>getElementsByClassName()</code>.</li>
+                <li>Add a matching element and observe static <code>NodeList</code> vs live <code>HTMLCollection</code>.</li>
+            </ol>
+        </section>
+
+        <section class="revision-box">
+            <h2>Quick Revision</h2>
+            <pre><code>getElementById("id")         -&gt; one element by id
+querySelector("selector")    -&gt; first CSS selector match
+querySelectorAll("selector") -&gt; all matches; static NodeList
+getElementsByClassName()     -&gt; live HTMLCollection by class
+getElementsByTagName()       -&gt; live HTMLCollection by tag</code></pre>
+            <p>These methods select elements. To change content or styling, use DOM properties and methods such as <code>textContent</code>, <code>classList</code>, and <code>setAttribute</code>.</p>
+        </section>
+    </div>
+
+    <script>
+        /*
+        OPTIONAL TEST CODE
+        Uncomment to run in the browser console automatically.
+        */
+
+        // const message = document.getElementById("message");
+        // console.log(message);
+
+        // const firstInfo = document.querySelector(".info");
+        // console.log(firstInfo);
+
+        // const allInfo = document.querySelectorAll(".info");
+        // allInfo.forEach(element => console.log(element.textContent));
+
+        // const boxes = document.getElementsByClassName("box");
+        // console.log(boxes);
+
+        // const headings = document.getElementsByTagName("h2");
+        // console.log(headings);
+    </script>
+</body>
+</html>

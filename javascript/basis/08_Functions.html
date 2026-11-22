@@ -47,6 +47,58 @@ function m1(){
 }
 
 
+
+function isPalindrome(str){
+    let reverseStr = "";
+    for(let i = str.length-1 ; i >= 0 ; i--){
+        reverseStr += str[i];
+    }
+
+    return str === reverseStr;
+}
+console.log(isPalindrome("ram"));     // false ("mar" !== "ram")
+console.log(isPalindrome("madam"));
+
+
+
+let countVowel = (str)=>{
+    let count = 0;
+
+    for(let i = 0 ; i < str.length ; i++){
+        if(str[i] == "a" || str[i] == "e" || str[i] == "i" || str[i] == "o" || str[i] == "u" ){
+            count++;
+        }
+    }
+    return count;
+}
+console.log(countVowel("apple"));
+
+
+let factorial = function(num){
+    let fact=1;
+    for(let i = 1 ; i <= num ; i++){
+        fact *= i;
+    }
+    return fact;
+}
+console.log(factorial(5));
+
+
+let numCheck =(num)=>{
+    if(num  < 0){
+        return console.log("negative");
+    }
+
+    else if(num == 0){
+        return console.log("zero");
+    }
+
+    else if(num > 0){
+        return console.log("positive");
+    }
+}
+numCheck(-3)
+
 </script>
 <style>
 body {

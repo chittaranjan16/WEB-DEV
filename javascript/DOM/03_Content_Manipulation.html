@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 - DOM Content Manipulation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #475569;
+            font-size: 1.05rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        p {
+            margin-bottom: 0.75rem;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            font-size: 0.92rem;
+            margin: 0.75rem 0 1rem;
+        }
+
+        code {
+            font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        .info-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.85rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #1d4ed8;
+        }
+
+        .warn-box {
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 0.85rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .warn-box strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #b45309;
+        }
+
+        .sandbox {
+            background-color: #fefce8;
+            border: 1px dashed #eab308;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .sandbox-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #854d0e;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .sandbox-item {
+            background: #ffffff;
+            border: 1px solid #fde047;
+            border-radius: 6px;
+            padding: 0.6rem 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sandbox-item:last-child {
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0 1.5rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .mistake-item {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 0.75rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 0.75rem;
+        }
+
+        .revision-box {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .revision-box h2 {
+            color: #38bdf8;
+            border-bottom-color: #334155;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>03 - DOM Content Manipulation</h1>
+            <p class="subtitle">DOM content manipulation means reading or changing the content inside an HTML element using JavaScript.</p>
+        </header>
+
+        <section>
+            <h2>Live Sample HTML (Open DevTools Console to Test)</h2>
+            <p>Sample elements are ready below so you can inspect or manipulate them in the browser console (<code>F12</code>):</p>
+
+            <div class="sandbox">
+                <div class="sandbox-title">Live DOM Elements</div>
+                <div class="sandbox-item"><h3 id="title">Original Heading</h3></div>
+                <div class="sandbox-item"><p id="description">This is a paragraph.</p></div>
+                <div class="sandbox-item"><div id="box"><em>Empty box ready for content</em></div></div>
+                <div class="sandbox-item"><div id="demo">Demo element</div></div>
+            </div>
+
+            <pre><code>&lt;h2 id="title"&gt;Original Heading&lt;/h2&gt;
+&lt;p id="description"&gt;This is a paragraph.&lt;/p&gt;
+&lt;div id="box"&gt;&lt;/div&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>1. innerHTML</h2>
+            <ul>
+                <li>Gets or sets the HTML markup inside an element.</li>
+                <li>HTML tags in the assigned string are parsed by the browser.</li>
+            </ul>
+            <pre><code>const box = document.getElementById("box");
+
+box.innerHTML = "&lt;strong&gt;Hello DOM&lt;/strong&gt;";
+
+console.log(box.innerHTML);
+// Result: &lt;strong&gt;Hello DOM&lt;/strong&gt;</code></pre>
+            <div class="info-box">
+                <strong>Use when:</strong>
+                <p>You intentionally need to insert HTML elements or markup.</p>
+            </div>
+            <div class="warn-box">
+                <strong>Important:</strong>
+                <ul>
+                    <li>Do not insert untrusted user input with <code>innerHTML</code>.</li>
+                    <li>Untrusted HTML can create Cross-Site Scripting (XSS) security risks.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. innerText</h2>
+            <ul>
+                <li>Gets or sets the rendered, human-readable text of an element.</li>
+                <li>It generally respects CSS visibility and layout.</li>
+            </ul>
+            <pre><code>const title = document.getElementById("title");
+
+console.log(title.innerText);
+
+title.innerText = "Updated Heading";</code></pre>
+            <div class="info-box">
+                <strong>Important:</strong>
+                <ul>
+                    <li>It works with visible/rendered text.</li>
+                    <li>Reading it may trigger layout calculation.</li>
+                    <li>It does not interpret assigned text as HTML.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. textContent</h2>
+            <ul>
+                <li>Gets or sets all text content inside an element and its descendants.</li>
+                <li>It treats assigned content as plain text.</li>
+                <li>It includes text from hidden descendants.</li>
+            </ul>
+            <pre><code>const description = document.getElementById("description");
+
+console.log(description.textContent);
+
+description.textContent = "New paragraph content";</code></pre>
+            <div class="info-box">
+                <strong>Important:</strong>
+                <ul>
+                    <li>HTML tags inside the assigned string are displayed as text.</li>
+                    <li>It is generally faster and more predictable than <code>innerText</code> for reading or writing text.</li>
+                    <li>It does not parse HTML.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. innerHTML vs innerText vs textContent</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Behavior</th>
+                        <th>HTML Parsing &amp; Caveats</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>innerHTML</code></td>
+                        <td>Reads/writes HTML markup</td>
+                        <td>Parses HTML tags; XSS risk if given untrusted content</td>
+                    </tr>
+                    <tr>
+                        <td><code>innerText</code></td>
+                        <td>Reads/writes rendered text</td>
+                        <td>Respects visible text and CSS layout; does not parse HTML tags</td>
+                    </tr>
+                    <tr>
+                        <td><code>textContent</code></td>
+                        <td>Reads/writes text from all descendants</td>
+                        <td>Includes hidden descendant text; does not parse HTML tags</td>
+                    </tr>
+                </tbody>
+            </table>
+            <pre><code>const demo = document.getElementById("demo");
+
+demo.innerHTML = "&lt;b&gt;Hello&lt;/b&gt;";
+// Displays Hello in bold.
+
+demo.innerText = "&lt;b&gt;Hello&lt;/b&gt;";
+// Displays the literal text: &lt;b&gt;Hello&lt;/b&gt;
+
+demo.textContent = "&lt;b&gt;Hello&lt;/b&gt;";
+// Also displays the literal text: &lt;b&gt;Hello&lt;/b&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>5. Changing Content</h2>
+            <pre><code>// Change text
+const heading = document.querySelector("h1");
+heading.textContent = "Welcome to JavaScript";
+
+// Change HTML
+const card = document.querySelector(".card");
+card.innerHTML = "&lt;h2&gt;Product&lt;/h2&gt;&lt;p&gt;Price: ₹500&lt;/p&gt;";
+
+// Append text to existing text
+const message = document.getElementById("message");
+message.textContent += " - Updated";
+
+// Replace all content inside an element
+const list = document.getElementById("list");
+list.innerHTML = "&lt;li&gt;New Item&lt;/li&gt;";</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Assigning to <code>innerHTML</code> replaces the existing child markup.</li>
+                    <li>Assigning to <code>textContent</code> replaces the existing child content with one text node (or clears it when assigned an empty string).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Practical Example</h2>
+            <pre><code>&lt;!-- HTML --&gt;
+&lt;h1 id="heading"&gt;Old Title&lt;/h1&gt;
+&lt;p id="para"&gt;Old paragraph&lt;/p&gt;
+&lt;div id="result"&gt;&lt;/div&gt;
+
+&lt;!-- JavaScript --&gt;
+const heading = document.getElementById("heading");
+const para = document.getElementById("para");
+const result = document.getElementById("result");
+
+heading.textContent = "DOM Manipulation";
+para.innerText = "Paragraph updated using JavaScript";
+result.innerHTML = "&lt;strong&gt;Task completed!&lt;/strong&gt;";</code></pre>
+        </section>
+
+        <section>
+            <h2>7. Common Mistakes</h2>
+            <div class="mistake-item">
+                <strong>1.</strong> Using <code>innerHTML</code> when only plain text is needed. Prefer <code>textContent</code> for plain text.
+            </div>
+            <div class="mistake-item">
+                <strong>2.</strong> Assuming <code>textContent</code> or <code>innerText</code> parses HTML. They display tags as literal text.
+            </div>
+            <div class="mistake-item">
+                <strong>3.</strong> Assuming <code>innerText</code> and <code>textContent</code> behave identically. <code>innerText</code> considers rendered text; <code>textContent</code> includes hidden text.
+            </div>
+            <div class="mistake-item">
+                <strong>4.</strong> Replacing content accidentally: <code>element.innerHTML = "New content";</code> replaces the element's existing child markup.
+            </div>
+            <div class="mistake-item">
+                <strong>5.</strong> Putting untrusted input into <code>innerHTML</code>. This can allow malicious HTML or scripts to be injected. Use <code>textContent</code> for untrusted plain text.
+            </div>
+            <div class="mistake-item">
+                <strong>6.</strong> Selecting an element before it exists in the DOM. Load the script after the HTML or use <code>defer</code>: <code>&lt;script src="DOM_Content_Manipulation.js" defer&gt;&lt;/script&gt;</code>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Practice Tasks</h2>
+            <ol>
+                <li>Select an <code>h1</code> element and change its text using <code>textContent</code>.</li>
+                <li>Select a paragraph and update it using <code>innerText</code>.</li>
+                <li>Insert a bold message inside a <code>div</code> using <code>innerHTML</code>.</li>
+                <li>Set the same string <code>"&lt;i&gt;Hello&lt;/i&gt;"</code> using all three properties. Observe the difference.</li>
+                <li>Create a heading and paragraph inside a <code>div</code> using <code>innerHTML</code>.</li>
+                <li>Append extra text to an existing paragraph using <code>textContent</code>.</li>
+                <li>Test <code>innerText</code> and <code>textContent</code> on an element containing a hidden span.</li>
+                <li>Build a simple profile card by updating its heading and description.</li>
+            </ol>
+        </section>
+
+        <section class="revision-box">
+            <h2>Quick Revision</h2>
+            <pre><code>innerHTML   -&gt; Gets/sets HTML markup; parses tags.
+innerText   -&gt; Gets/sets rendered, visible text.
+textContent -&gt; Gets/sets text of all descendants, including hidden text.</code></pre>
+            <p>For plain text, prefer <code>textContent</code>. Use <code>innerHTML</code> only when you intentionally need to create HTML markup and the content is trusted or safely sanitized.</p>
+        </section>
+    </div>
+
+    <script>
+        /*
+        OPTIONAL TEST CODE
+        Add the sample HTML elements to your page, then uncomment this code.
+        */
+
+        // const title = document.getElementById("title");
+        // title.textContent = "Updated using JavaScript";
+
+        // const box = document.getElementById("box");
+        // box.innerHTML = "<strong>Hello DOM</strong>";
+
+        // const description = document.getElementById("description");
+        // description.innerText = "This paragraph has been updated.";
+    </script>
+</body>
+</html>

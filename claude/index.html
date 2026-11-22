@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chittaranjan | Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <nav>
+    <div class="logo">Portfolio</div>
+    <div class="navlinks">
+      <a href="#" data-open="work">Work</a>
+      <a href="#" data-open="about">About</a>
+      <a href="#" id="navContact">Contact</a>
+    </div>
+    <a class="buttonS" href="resume.pdf" download>Resume
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </nav>
+
+  <section class="boxMain">
+
+    <div class="box box1 card">
+      <div class="text">FULL STACK DEVELOPER</div>
+      <div class="text">
+        <div><b>Building digital experiences.</b></div>
+        <div>Creating technology with purpose and curiosity.</div>
+        <div class="typedline">Currently shipping with <span id="typed">React</span></div>
+        <button class="btn" data-open="work">Explore</button>
+      </div>
+      <div class="endtext">BASED IN INDIA &nbsp;|&nbsp; <span id="clock"></span></div>
+    </div>
+
+    <div class="box box2 card expand" data-open="about" role="button" tabindex="0" aria-label="Open about me">
+      <div>
+        <div class="minitext">01 / ABOUT</div>
+        <div class="text">Developer | Active Learner | Problem Solver.</div>
+      </div>
+      <div class="endtext">A little more about me</div>
+    </div>
+
+    <div class="flip box3w" tabindex="0" aria-label="Tech stack, flip to see details">
+      <div class="flip-inner">
+        <div class="face front box3 card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg>
+          <div class="text">Tech Stack.</div>
+        </div>
+        <div class="face back dark card">
+          <div class="grp">Frontend</div>
+          <div class="chips"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>React</i><i>Next.js</i><i>Tailwind</i></div>
+          <div class="grp">Backend</div>
+          <div class="chips"><i>Java</i><i>Spring Boot</i><i>Node.js</i><i>Express</i></div>
+          <div class="grp">Database</div>
+          <div class="chips"><i>MySQL</i><i>MongoDB</i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip box4w" id="contactCard" tabindex="0" aria-label="Contact, flip to see links">
+      <div class="flip-inner">
+        <div class="face front box4 card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+          <div class="text">Let's Connect.</div>
+        </div>
+        <div class="face back dark card">
+          <div class="grp">Say hello</div>
+          <a class="clink" id="mail" href="mailto:your.email@example.com">your.email@example.com</a>
+          <button class="copy" id="copy" type="button">Copy email</button>
+          <a class="clink" href="https://github.com/chittaranjan16" target="_blank" rel="noopener">GitHub</a>
+          <a class="clink" href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="box box5 card expand" data-open="work" role="button" tabindex="0" aria-label="Open featured projects">
+      <div>
+        <div class="minitext">02 / SELECTED WORK</div>
+        <div class="text">FEATURED PROJECTS</div>
+      </div>
+      <div class="endtext">Spring Boot ~ React ~ MySQL</div>
+    </div>
+
+    <div class="box box6 card expand" data-open="story" role="button" tabindex="0" aria-label="Open my developer journey">
+      <div>
+        <div class="minitext">03 / MY STORY</div>
+        <div class="text">My Developer Journey</div>
+      </div>
+      <div class="endtext">Learning ~ Building ~ Growing</div>
+    </div>
+
+  </section>
+
+  <footer>
+    <div>&copy; 2026 Chittaranjan Kakade</div>
+    <div class="footerlink">
+      <a href="https://github.com/chittaranjan16" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:your.email@example.com">Email</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ABOUT PANEL -->
+<dialog id="about" class="panel p-dark" aria-label="About me">
+  <button class="close" aria-label="Close">&times;</button>
+  <div class="panel-body">
+    <div class="minitext">01 / ABOUT</div>
+    <h2>Developer | Active Learner | Problem Solver.</h2>
+    <p class="lead">I'm Chittaranjan (ck), a Computer Science graduate from Nagpur who enjoys turning ideas into working products, from the interface down to the database.</p>
+    <div class="grid3">
+      <div class="stat"><b data-count="2">0</b><span>Internships completed</span></div>
+      <div class="stat"><b data-count="2">0</b><span>Full stack paths: MERN and Java</span></div>
+      <div class="stat"><b data-count="1">0</b><span>B.Tech in Computer Science</span></div>
+    </div>
+    <div class="grid3">
+      <div class="info"><h3>Education</h3><p>B.Tech Computer Science, Priyadarshini College of Engineering, Nagpur.</p></div>
+      <div class="info"><h3>Experience</h3><p>Frontend internship at Cura Care. Google x Eduskills Android Developer virtual internship.</p></div>
+      <div class="info"><h3>Now</h3><p>Building full stack projects with Spring Boot, React and MySQL, and looking for a full stack developer role.</p></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- WORK PANEL -->
+<dialog id="work" class="panel p-blue" aria-label="Featured projects">
+  <button class="close" aria-label="Close">&times;</button>
+  <div class="panel-body">
+    <div class="minitext">02 / SELECTED WORK</div>
+    <h2>FEATURED PROJECTS</h2>
+    <p class="lead">Tap or hover a card to see the details.</p>
+    <div class="grid3">
+      <div class="flip pcard" tabindex="0"><div class="flip-inner">
+        <div class="face front pface"><h3>Bento Portfolio</h3><p>The site you are on right now.</p><div class="chips"><i>HTML</i><i>CSS</i><i>JavaScript</i></div></div>
+        <div class="face back pface light"><p>A responsive bento-grid portfolio with flip cards, expanding panels and a live clock.</p><a class="clink" href="https://ck16.vercel.app" target="_blank" rel="noopener">Live site</a><a class="clink" href="https://github.com/chittaranjan16" target="_blank" rel="noopener">Source code</a></div>
+      </div></div>
+      <div class="flip pcard" tabindex="0"><div class="flip-inner">
+        <div class="face front pface"><h3>Project Two</h3><p>Replace with your Spring Boot project.</p><div class="chips"><i>Spring Boot</i><i>MySQL</i></div></div>
+        <div class="face back pface light"><p>Describe the problem it solves and what you built.</p><a class="clink" href="#">Live site</a><a class="clink" href="#">Source code</a></div>
+      </div></div>
+      <div class="flip pcard" tabindex="0"><div class="flip-inner">
+        <div class="face front pface"><h3>Project Three</h3><p>Replace with your React project.</p><div class="chips"><i>React</i><i>Node.js</i></div></div>
+        <div class="face back pface light"><p>Describe the problem it solves and what you built.</p><a class="clink" href="#">Live site</a><a class="clink" href="#">Source code</a></div>
+      </div></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- STORY PANEL -->
+<dialog id="story" class="panel p-dark" aria-label="My developer journey">
+  <button class="close" aria-label="Close">&times;</button>
+  <div class="panel-body">
+    <div class="minitext">03 / MY STORY</div>
+    <h2>My Developer Journey</h2>
+    <ol class="timeline">
+      <li><h3>Learning</h3><p>Started with computer science fundamentals at Priyadarshini College of Engineering, then moved into web development.</p></li>
+      <li><h3>Building</h3><p>Built projects across the MERN stack and tried Android development through the Google x Eduskills virtual internship.</p></li>
+      <li><h3>Working</h3><p>Shipped real frontend work during my internship at Cura Care.</p></li>
+      <li><h3>Growing</h3><p>Now going deeper into Java, Spring Boot and MySQL to become a complete full stack developer.</p></li>
+    </ol>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

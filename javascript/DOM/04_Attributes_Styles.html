@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 - DOM Attributes &amp; Styles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #475569;
+            font-size: 1.05rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            color: #0f172a;
+            margin-top: 1.1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        p {
+            margin-bottom: 0.75rem;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            font-size: 0.92rem;
+            margin: 0.75rem 0 1rem;
+        }
+
+        code {
+            font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        .info-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.85rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #1d4ed8;
+        }
+
+        .sandbox {
+            background-color: #fefce8;
+            border: 1px dashed #eab308;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .sandbox-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #854d0e;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .sandbox-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            background: #ffffff;
+            border: 1px solid #fde047;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sandbox-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .sandbox-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: ui-monospace, monospace;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.1rem;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .mistake-item {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 0.75rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 0.75rem;
+        }
+
+        .revision-box {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .revision-box h2 {
+            color: #38bdf8;
+            border-bottom-color: #334155;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>04 - DOM Attributes &amp; Styles</h1>
+            <p class="subtitle">JavaScript can read, add, update and remove HTML attributes. It can also change CSS styles and manage CSS classes through the DOM.</p>
+        </header>
+
+        <section>
+            <h2>Live Sample HTML (Open DevTools Console to Test)</h2>
+            <p>Sample elements are included below so you can test attribute and style manipulation right in the browser console (<code>F12</code>):</p>
+
+            <div class="sandbox">
+                <div class="sandbox-title">Live DOM Elements</div>
+                <div class="sandbox-row">
+                    <span class="sandbox-badge">&lt;img id="photo" src="old.jpg" alt="Old photo"&gt;</span>
+                    <img id="photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40'%3E%3Crect width='64' height='40' fill='%23cbd5e1'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%230f172a'%3Eold.jpg%3C/text%3E%3C/svg%3E" alt="Old photo">
+                </div>
+                <div class="sandbox-row">
+                    <a id="link" href="https://example.com">Visit</a>
+                </div>
+                <div class="sandbox-row">
+                    <div id="box" class="card active">Content</div>
+                </div>
+            </div>
+
+            <pre><code>&lt;img id="photo" src="old.jpg" alt="Old photo"&gt;
+&lt;a id="link" href="https://example.com"&gt;Visit&lt;/a&gt;
+&lt;div id="box" class="card active"&gt;Content&lt;/div&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>1. getAttribute()</h2>
+            <ul>
+                <li>Reads the value of an HTML attribute.</li>
+                <li>Returns the attribute value as a string, or <code>null</code> if it is absent.</li>
+            </ul>
+            <pre><code>// Syntax
+element.getAttribute("attributeName");
+
+// Example
+const photo = document.getElementById("photo");
+
+console.log(photo.getAttribute("src")); // old.jpg
+console.log(photo.getAttribute("alt")); // Old photo</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Pass the attribute name as a string.</li>
+                    <li>It reads the attribute value from the HTML element.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. setAttribute()</h2>
+            <p>Adds a new attribute or updates an existing attribute.</p>
+            <pre><code>// Syntax
+element.setAttribute("attributeName", "value");
+
+// Example
+const photo = document.getElementById("photo");
+
+photo.setAttribute("src", "new.jpg");
+photo.setAttribute("alt", "New profile photo");
+
+const link = document.getElementById("link");
+link.setAttribute("target", "_blank");</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>If the attribute exists, its value is updated.</li>
+                    <li>If it does not exist, it is created.</li>
+                    <li>Attribute values are supplied as strings.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. removeAttribute()</h2>
+            <p>Removes an attribute from an element.</p>
+            <pre><code>// Syntax
+element.removeAttribute("attributeName");
+
+// Example
+const link = document.getElementById("link");
+
+link.removeAttribute("target");
+link.removeAttribute("href");</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>Pass only the attribute name.</li>
+                    <li>Removing a missing attribute does not cause an error.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. style Property</h2>
+            <p>Changes an element's inline CSS styles using JavaScript.</p>
+            <pre><code>// Syntax
+element.style.propertyName = "value";
+
+// Example
+const box = document.getElementById("box");
+
+box.style.color = "white";
+box.style.backgroundColor = "blue";
+box.style.fontSize = "20px";
+box.style.padding = "15px";
+box.style.borderRadius = "8px";</code></pre>
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <ul>
+                    <li>CSS property names use camelCase in JavaScript: <code>background-color</code> &rarr; <code>backgroundColor</code>, <code>font-size</code> &rarr; <code>fontSize</code>, <code>border-radius</code> &rarr; <code>borderRadius</code>.</li>
+                    <li>CSS values are generally strings.</li>
+                    <li>Numeric values with units need units, such as <code>"20px"</code>.</li>
+                    <li><code>element.style</code> reads/writes inline styles; it does not give the complete computed style from stylesheets.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. classList Property</h2>
+            <ul>
+                <li><code>classList</code> provides methods to manage CSS classes on an element.</li>
+                <li>It is safer and more convenient than replacing the whole <code>className</code>.</li>
+            </ul>
+            <pre><code>&lt;!-- HTML --&gt;
+&lt;div id="box" class="card"&gt;Content&lt;/div&gt;
+
+// JavaScript
+const box = document.getElementById("box");</code></pre>
+
+            <h3>add()</h3>
+            <p>Adds one or more classes.</p>
+            <pre><code>box.classList.add("active");
+box.classList.add("highlight", "rounded");</code></pre>
+
+            <h3>remove()</h3>
+            <p>Removes one or more classes.</p>
+            <pre><code>box.classList.remove("highlight");</code></pre>
+
+            <h3>toggle()</h3>
+            <p>Adds a class if absent; removes it if already present.</p>
+            <pre><code>box.classList.toggle("active");</code></pre>
+
+            <h3>contains()</h3>
+            <p>Checks whether a class exists. Returns <code>true</code> or <code>false</code>.</p>
+            <pre><code>console.log(box.classList.contains("card"));</code></pre>
+
+            <h3>replace()</h3>
+            <p>Replaces one existing class with another.</p>
+            <pre><code>box.classList.replace("card", "profile-card");</code></pre>
+        </section>
+
+        <section>
+            <h2>6. style vs classList</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>style</h3>
+                    <ul>
+                        <li>Changes inline CSS directly from JavaScript.</li>
+                        <li>Useful for quick, individual style changes.</li>
+                        <li>Example: <code>box.style.color = "red";</code></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>classList</h3>
+                    <ul>
+                        <li>Adds/removes/toggles CSS classes.</li>
+                        <li>Keeps styling rules in CSS.</li>
+                        <li>Better for reusable states and larger style groups.</li>
+                        <li>Example: <code>box.classList.add("active");</code></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="info-box">
+                <strong>Recommended:</strong>
+                <p>Define reusable styles in CSS and use <code>classList</code> to apply them. Use <code>style</code> for small dynamic values when appropriate.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Practical Example</h2>
+            <pre><code>&lt;!-- HTML --&gt;
+&lt;button id="btn"&gt;Change Box&lt;/button&gt;
+&lt;div id="box" class="box"&gt;Hello&lt;/div&gt;
+
+/* CSS */
+.box {
+    padding: 15px;
+    border: 1px solid black;
+}
+
+.active {
+    color: white;
+    background-color: green;
+}
+
+// JavaScript
+const button = document.getElementById("btn");
+const box = document.getElementById("box");
+
+button.addEventListener("click", function() {
+    box.classList.toggle("active");
+    box.setAttribute("title", "Box updated");
+});</code></pre>
+        </section>
+
+        <section>
+            <h2>8. Common Mistakes</h2>
+            <div class="mistake-item">
+                <strong>1.</strong> Using CSS property names with hyphens in <code>style</code>. <strong>Incorrect:</strong> <code>box.style.background-color = "red";</code> &rarr; <strong>Correct:</strong> <code>box.style.backgroundColor = "red";</code>
+            </div>
+            <div class="mistake-item">
+                <strong>2.</strong> Forgetting units. <strong>Incorrect:</strong> <code>box.style.width = 100;</code> &rarr; <strong>Correct:</strong> <code>box.style.width = "100px";</code>
+            </div>
+            <div class="mistake-item">
+                <strong>3.</strong> Confusing attribute methods: <code>getAttribute()</code> reads, <code>setAttribute()</code> adds or updates, <code>removeAttribute()</code> removes.
+            </div>
+            <div class="mistake-item">
+                <strong>4.</strong> Confusing <code>classList</code> methods: <code>add()</code> adds class, <code>remove()</code> removes class, <code>toggle()</code> toggles based on current state, <code>contains()</code> checks class, <code>replace()</code> replaces class.
+            </div>
+            <div class="mistake-item">
+                <strong>5.</strong> Replacing <code>className</code> carelessly can remove existing classes. Prefer <code>classList</code> when changing individual classes.
+            </div>
+            <div class="mistake-item">
+                <strong>6.</strong> <code>style</code> reads inline styles only. Use <code>getComputedStyle(element)</code> when you need the final computed CSS value.
+            </div>
+            <div class="mistake-item">
+                <strong>7.</strong> For links opened in a new tab, consider <code>rel="noopener noreferrer"</code> when setting <code>target="_blank"</code> for security and privacy.
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Practice Tasks</h2>
+            <ol>
+                <li>Read the <code>src</code> attribute of an image using <code>getAttribute()</code>.</li>
+                <li>Change an image's <code>alt</code> attribute using <code>setAttribute()</code>.</li>
+                <li>Add a <code>title</code> attribute to a paragraph.</li>
+                <li>Remove the <code>disabled</code> attribute from a button.</li>
+                <li>Change an element's text color and background color using <code>style</code>.</li>
+                <li>Add the class <code>"active"</code> using <code>classList.add()</code>.</li>
+                <li>Check whether an element contains the class <code>"card"</code>.</li>
+                <li>Toggle a <code>"dark-mode"</code> class when a button is clicked.</li>
+                <li>Replace the class <code>"old-card"</code> with <code>"new-card"</code>.</li>
+                <li>Create a button that toggles a CSS class on a content box.</li>
+            </ol>
+        </section>
+
+        <section class="revision-box">
+            <h2>Quick Revision</h2>
+            <pre><code>getAttribute("name")        -&gt; reads an attribute
+setAttribute("name", value) -&gt; adds or updates an attribute
+removeAttribute("name")     -&gt; removes an attribute
+
+element.style               -&gt; changes inline CSS styles
+
+classList.add()             -&gt; adds class
+classList.remove()          -&gt; removes class
+classList.toggle()          -&gt; toggles class
+classList.contains()        -&gt; checks class
+classList.replace()         -&gt; replaces class</code></pre>
+        </section>
+    </div>
+
+    <script>
+        /*
+        OPTIONAL TEST CODE
+        Add the sample HTML elements to your page, then uncomment this code.
+        */
+
+        // const photo = document.getElementById("photo");
+        // console.log(photo.getAttribute("src"));
+        // photo.setAttribute("alt", "Updated image");
+        // photo.removeAttribute("title");
+
+        // const box = document.getElementById("box");
+        // box.style.backgroundColor = "lightblue";
+        // box.classList.add("active");
+        // console.log(box.classList.contains("active"));
+        // box.classList.toggle("active");
+    </script>
+</body>
+</html>

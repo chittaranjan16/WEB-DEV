@@ -7,6 +7,10 @@
 </head>
 
 <style>
+    body{
+        background-color: black;
+    }
+    
     .container{
        margin: 100px;
         height: 300px;
@@ -14,10 +18,12 @@
         background-color: yellow;
         
         position: relative;
-        border-radius:10px;
+        border-radius:0 10px 10px 10px;
         align-items: center;
         display: flex;
-        
+
+
+        border-top: 4px solid white;
     }
 
     .rect{
@@ -33,12 +39,13 @@
     }
 
     .box{
-        background-color:rgb(211, 211, 28);
+        background-color:rgb(155, 155, 4);
         height: 25px;
         width: 150px;
         border-radius:  10px 10px 0 0 ;
         position: absolute;
         bottom: 300px;
+        
         
         clip-path: polygon(
             0% 0%,
@@ -46,6 +53,8 @@
             100% 100%,
             0% 100%
         );
+
+        border-bottom: 4px solid white;
     }
 
 
