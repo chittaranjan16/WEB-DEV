@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 660px;
+      background-color: #ffffff;
+      padding: 44px 48px 52px;
+      border-radius: 22px 22px 150px 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Top Input Row */
+    .inputs-row {
+      display: flex;
+      gap: 24px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      width: 132px;
+    }
+
+    .input-group label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #716f6f;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #141414;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-group input::placeholder {
+      color: #8a8a8a;
+    }
+
+    .input-group input:focus {
+      border-color: #854dff;
+    }
+
+    /* Hide number input arrows */
+    .input-group input::-webkit-outer-spin-button,
+    .input-group input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .input-group input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Optional error state for your JS validation */
+    .error-msg {
+      font-size: 11px;
+      font-style: italic;
+      color: #ff5757;
+      margin-top: 6px;
+      min-height: 15px;
+    }
+
+    .input-group.error label {
+      color: #ff5757;
+    }
+
+    .input-group.error input {
+      border-color: #ff5757;
+    }
+
+    /* Divider & Purple Action Button */
+    .divider-row {
+      display: flex;
+      align-items: center;
+      margin: 8px 0 14px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background-color: #ececec;
+    }
+
+    .submit-btn {
+      width: 76px;
+      height: 76px;
+      font-size: 35px;
+      font-weight: bolder;
+      border-radius: 50%;
+      border: none;
+      background-color: #854dff;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #141414;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Large Italic Result Display */
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .result-line {
+      font-size: 76px;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #141414;
+    }
+
+    .result-line span {
+      color: #854dff;
+      letter-spacing: 0.04em;
+      margin-right: 6px;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 560px) {
+      .card {
+        padding: 32px 24px 44px;
+        border-radius: 20px 20px 100px 20px;
+      }
+
+      .inputs-row {
+        gap: 12px;
+      }
+
+      .input-group {
+        width: 100%;
+      }
+
+      .input-group input {
+        font-size: 20px;
+        padding: 10px 12px;
+      }
+
+      .divider-row {
+        position: relative;
+        margin: 28px 0;
+      }
+
+      .submit-btn {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 60px;
+      }
+
+      .result-line {
+        font-size: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <form id="ageForm" novalidate>
+      <div class="inputs-row">
+        <div class="input-group" id="dayGroup">
+          <label for="day">Day</label>
+          <input type="number" id="day" placeholder="DD" min="1" max="31" />
+          <small class="error-msg" id="dayError"></small>
+        </div>
+
+        <div class="input-group" id="monthGroup">
+          <label for="month">Month</label>
+          <input type="number" id="month" placeholder="MM" min="1" max="12" />
+          <small class="error-msg" id="monthError"></small>
+        </div>
+
+        <div class="input-group" id="yearGroup">
+          <label for="year">Year</label>
+          <input type="number" id="year" placeholder="YYYY" />
+          <small class="error-msg" id="yearError"></small>
+        </div>
+      </div>
+
+      <div class="divider-row">
+        <div class="divider-line"></div>
+        <button type="submit" class="submit-btn" id="calculateBtn" aria-label="Calculate Age">↯</button>
+      </div>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <div class="result-line"><span id="yearsOut">--</span>years</div>
+      <div class="result-line"><span id="monthsOut">--</span>months</div>
+      <div class="result-line"><span id="daysOut">--</span>days</div>
+    </section>
+  </main>
+
+  <script>
+
+  // 1. Select HTML elements
+  let day = document.querySelector("#day");
+  let month = document.querySelector("#month");
+  let year = document.querySelector("#year");
+
+  let form = document.querySelector("#ageForm");
+
+  // Result elements
+  let yearsOut = document.querySelector("#yearsOut");
+  let monthsOut = document.querySelector("#monthsOut");
+  let daysOut = document.querySelector("#daysOut");
+
+  // 2. Form submit event
+  form.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      // 3. Get input values
+      let d = Number(day.value);
+      let m = Number(month.value);
+      let y = Number(year.value);
+
+      // 4. Validate empty inputs
+      if (!day.value || !month.value || !year.value) {
+          alert("Please enter all date values");
+          return;
+      }
+
+      // 5. Validate date ranges
+      let today = new Date();
+
+      let birthDate = new Date(y, m - 1, d);
+
+      if (
+          y < 1900 ||
+          y > today.getFullYear() ||
+          m < 1 || m > 12 ||
+          d < 1 || d > 31 ||
+          birthDate.getDate() !== d ||
+          birthDate.getMonth() !== m - 1 ||
+          birthDate.getFullYear() !== y
+      ) {
+          alert("Please enter a valid date");
+          return;
+      }
+
+      // 6. Check future date
+      if (birthDate > today) {
+          alert("Birth date cannot be in the future");
+          return;
+      }
+
+      // 7. Get today's date
+      let currentDay = today.getDate();
+      let currentMonth = today.getMonth();
+      let currentYear = today.getFullYear();
+
+      // 8. Calculate difference
+      let days = currentDay - d;
+      let months = currentMonth - (m - 1);
+      let years = currentYear - y;
+
+      // 9. Adjust negative days
+      if (days < 0) {
+          months--;
+
+          let previousMonthDays = new Date(
+              currentYear,
+              currentMonth,
+              0
+          ).getDate();
+
+          days = days + previousMonthDays;
+      }
+
+      // 10. Adjust negative months
+      if (months < 0) {
+          years--;
+          months = months + 12;
+      }
+
+      // 11. Display result
+      yearsOut.textContent = years;
+      monthsOut.textContent = months;
+      daysOut.textContent = days;
+
+  });
+
+  </script>
+</body>
+</html>

@@ -31,12 +31,15 @@ $$('.card').forEach(el => el.addEventListener('pointermove', e => {
   el.style.setProperty('--my', e.clientY - r.top + 'px');
 }));
 
+
 /* Expandable cards: the panel grows out of the clicked card */
 let active = null;
 const clip = (d, src) => {
   const r = d.getBoundingClientRect(), s = src.getBoundingClientRect();
   return `inset(${s.top - r.top}px ${r.right - s.right}px ${r.bottom - s.bottom}px ${s.left - r.left}px round 15px)`;
 };
+
+
 function countUp(d) {
   $$('[data-count]', d).forEach(n => {
     const to = +n.dataset.count, t0 = performance.now();
@@ -48,6 +51,8 @@ function countUp(d) {
     reduce ? n.textContent = to : requestAnimationFrame(step);
   });
 }
+
+
 function openPanel(id) {
   if (active) return;
   const d = document.getElementById(id);
@@ -59,6 +64,8 @@ function openPanel(id) {
     { duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)' });
   countUp(d);
 }
+
+
 function closePanel() {
   if (!active) return;
   const { d, src } = active;
@@ -67,17 +74,22 @@ function closePanel() {
   d.animate({ clipPath: ['inset(0px 0px 0px 0px round 20px)', clip(d, src)] },
     { duration: 400, easing: 'ease-in', fill: 'forwards' }).onfinish = done;
 }
+
+
 $$('.panel').forEach(d => {
   $('.close', d).addEventListener('click', closePanel);
   d.addEventListener('click', e => { if (e.target === d) closePanel(); });
   d.addEventListener('cancel', e => { e.preventDefault(); closePanel(); });
 });
+
+
 $$('[data-open]').forEach(t => {
   t.addEventListener('click', e => { e.preventDefault(); openPanel(t.dataset.open); });
   if (t.getAttribute('role') === 'button') t.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(t.dataset.open); }
   });
 });
+
 
 /* Flip cards: hover/focus on desktop (CSS), tap on touch screens */
 $$('.flip').forEach(f => {
@@ -87,6 +99,7 @@ $$('.flip').forEach(f => {
   });
 });
 
+
 /* Nav "Contact" flips the contact card */
 $('#navContact').addEventListener('click', e => {
   e.preventDefault();
@@ -95,6 +108,7 @@ $('#navContact').addEventListener('click', e => {
   card.classList.add('flipped');
   setTimeout(() => card.classList.remove('flipped'), 5000);
 });
+
 
 /* Copy email */
 let toastTimer;
