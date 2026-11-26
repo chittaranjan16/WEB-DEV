@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoisting</title>
+
+    <script>
+        
+
+        console.log(a);             //undefined
+        var a = 10;
+
+        // console.log(b);            //referenceError
+        // let b = 20;
+
+        // console.log(c);             //referenceError
+        // const c = 30;
+
+
+        declar();                                         // works normally
+        function declar(){
+            console.log(" function declaration")
+        }
+
+
+        d();                                              //  let & const   -->  reference error  for  
+        let d =function exps(){                           //   var  -->          type error  
+            console.log(" function expression")
+        }
+
+
+        e();                                              
+        let e = ()=>{
+            console.log(" arrow function")
+        }
+
+
+
+        // function expression and arrow function gives error based on VARIABLES.
+        
+    </script>
+</head>
+<body>
+    <h1>Hoisting</h1>
+</body>
+</html>

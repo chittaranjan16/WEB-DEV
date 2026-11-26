@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>closure.</title>
+
+    <script>
+
+        function counter(){
+            let count = 0 ;
+
+            function incCount(){
+                count++;
+                console.log(count)
+            }
+            return incCount();
+        }
+
+        let count = counter();
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

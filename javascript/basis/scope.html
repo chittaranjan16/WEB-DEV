@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope</title>
+
+    <script>
+        //global scope
+        let globalVar = 10;
+
+
+
+        //functional scope
+        function functn(){
+
+            let funcVar = 20;
+            console.log(funcVar);
+
+            console.log(globalVar);                 
+        }
+        functn();
+
+        // console.log(funcVar);                                  //error  --> functional scope variables cant be ACCESED outside of the FUNCTION.   
+
+
+        //block scope
+        {
+            let blockVar = 30;
+            console.log(blockVar);
+
+            var blockVar2 = 40;
+        }
+
+        // console.log(blockVar);                                 //error --> LET & CONST follows block scope so error 
+
+
+        console.log(blockVar2);                                   
+        
+        // var does not follow block scope as it was develop before  BLOCK scope and scope was introduced in ES6 VERSION
+
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
