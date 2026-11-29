@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISRO Blurred Glass Card</title>
+  <style>
+    *{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #181818;
+      padding: 20px;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      min-height: 310px;
+      border-radius: 28px;
+      background-color: rgb(2, 51, 35);
+      background-image: url(./../../asset/isro.png);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .htext {
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      position: relative;
+      z-index: 2;
+    }
+
+    .h1 {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .h2 {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .blur-overlay {
+      position: absolute;
+      inset: 0;
+      top: 40%;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(20, 20, 25, 0.35) 100%
+      );
+      mask-image: linear-gradient(to bottom, transparent 0%, black 55%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 55%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bottom-content {
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .mission-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .mission-desc {
+      font-size: 14px;
+      line-height: 1.35;
+      opacity: 0.92;
+      max-width: 340px;
+    }
+
+    .learn-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(60, 60, 65, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .learn-btn:hover {
+      background: rgba(80, 80, 88, 0.75);
+    }
+
+    /* 2. Removed display: block so the [hidden] attribute works properly */
+    .info {
+      color: white;
+      background-color: rgb(13, 14, 14);
+      width: 100%;
+      max-width: 600px;
+      border-radius: 16px;
+      padding: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+      opacity: 0.92;
+      word-spacing: 1.3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="main">
+    <div class="container">
+      <div class="htext">
+        <div class="h1">ISRO</div>
+        <div class="h2">April 19, 1975</div>
+      </div>
+
+      <div class="blur-overlay"></div>
+
+      <div class="bottom-content">
+        <div>
+          <h2 class="mission-title">Aryabhata</h2>
+          <p class="mission-desc">India's first satellite, marking the dawn of Indian space exploration.</p>
+        </div>
+        <button class="learn-btn">Learn more</button>
+      </div>
+    </div>
+
+    <div class="info" hidden>
+
+      <span>Aryabhata was India's first satellite, named after the astronomer of the same name. It was launched on 19 April 1975 from Kapustin Yar, a Soviet rocket launch and development site in Astrakhan Oblast using a Kosmos-3M launch vehicle. It was built by ISRO and launched by the Soviet Union as a part of the Soviet Interkosmos programme which provided access to space for friendly states.</span>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.querySelector(".learn-btn");
+    const info = document.querySelector(".info");
+
+    btn.addEventListener("click", () => {
+      // 3. Toggle the hidden property and update button label
+      info.hidden = !info.hidden;
+      btn.textContent = info.hidden ? "Learn more" : "Show less";
+    });
+  </script>
+</body>
+</html>

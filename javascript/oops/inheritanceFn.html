@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        function person(id , name , gender)
+        {
+            this.id=id;
+            this.name=name;
+            this.gender=gender;
+           
+        }
+
+
+        function employee(id , name , gender , role , sal)
+        {
+            person.call(this , id , name , gender)
+            this.role=role;
+            this.sal=sal;
+        }
+
+
+        let p1 = new person(101,"sam","male");
+        console.log(p1);
+
+        let e1 = new employee(101,"sam","male","developer",30000);
+        console.log(e1);
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

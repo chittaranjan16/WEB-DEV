@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(15, 15, 15);
+  min-height: 100vh;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  background-color: rgb(22, 22, 22);
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  margin: 30px 18px 30px 30px;
+  background-color: rgb(8, 8, 8);
+  width: 70px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 0;
+  border-radius: 50px;
+}
+
+.sidebar a {
+  color: rgba(240, 248, 255, 0.55);
+  text-decoration: none;
+  font-size: 1.125rem;
+  background-color: rgba(128, 128, 128, 0.13);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar a:hover {
+  color: aliceblue;
+  background-color: rgba(0, 0, 255, 0.65);
+}
+
+.content {
+  margin: 30px 30px 30px 0;
+  background-color: rgb(8, 8, 8);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 50px;
+}
+
+.menu1 {
+  display: none;
+  background-color: rgba(18, 18, 20, 0.459);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  width: 200px;
+  padding: 10px 100px;
+  flex-direction: column;
+  gap: 6px;
+  position: absolute;
+  z-index: 1;
+  top: 280px;
+  left: 40px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+  
+  width: 350px;
+  
+  position: absolute;
+  bottom: 300px;
+  
+  
+  clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 100%,
+      20% 100%,
+      20% 20%,
+      0% 20%
+  );
+}
+
+.menu1.is-open {
+  display: flex;
+}
+
+.menu1 a {
+  color: rgba(240, 248, 255, 0.88);
+  text-decoration: none;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  padding: 8px 14px;
+  transition: background-color 0.2s ease;
+}
+
+.menu1 a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}

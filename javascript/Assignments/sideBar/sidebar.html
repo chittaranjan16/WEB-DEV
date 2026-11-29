@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Side Bar</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <a href="#" id="music-btn" aria-expanded="false" aria-controls="menu1">♫</a>
+            <a href="#">☀</a>
+            <a href="#">➤</a>
+            <a href="#">✖</a>
+            <a href="#">☁</a>
+        </div>
+
+        <div class="content"></div>
+
+        <div class="menu1" id="menu1">
+            <a href="#">PLAY</a>
+            <a href="#">PAUSE</a>
+            <a href="#">NEXT</a>
+            <a href="#">SAVE</a>
+        </div>
+    </div>
+
+    <script>
+        const musicBtn = document.getElementById("music-btn");
+        const menu1 = document.getElementById("menu1");
+
+        function setMenuOpen(isOpen) {
+            menu1.classList.toggle("is-open", isOpen);
+            musicBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        musicBtn.addEventListener("click", (event) => {
+            event.preventDefault();
+            const isOpen = !menu1.classList.contains("is-open");
+            setMenuOpen(isOpen);
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!menu1.contains(event.target) && !musicBtn.contains(event.target)) {
+                setMenuOpen(false);
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                setMenuOpen(false);
+            }
+        });
+    </script>
+</body>
+</html>
