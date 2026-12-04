@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Post</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+        }
+
+        body{
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #222;
+        }
+
+        .main{
+            width: 400px;
+            background-color: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.05);
+        }
+
+        /* profile section */
+
+        .header{
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            gap: 12px;
+        }
+
+        .profile{
+            height: 42px;
+            width: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e1306c;
+            padding: 2px;
+        }
+
+        .user-info{
+            flex: 1;
+        }
+
+        .user-info h3{
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .user-info p{
+            font-size: 12px;
+            color: #888;
+            margin-top: 3px;
+        }
+
+        .dots{
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        /* post image */
+
+        .post-image{
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* buttons */
+
+        .actions{
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 15px;
+        }
+
+        button{
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        button svg{
+            width: 24px;
+            height: 24px;
+        }
+
+        .btn1{
+            color: #e1306c;
+        }
+
+        .btn2{
+            color: #555;
+            background-image: url("https://img.icons8.com/?size=100&id=zUMe9woO4TEP&format=png&color=000000");
+            background-size: contain;
+            background-position: center;
+            width: 30px;
+            height: 27px;
+            position: relative;
+        }
+
+        .unlikecount{
+            position: absolute;
+            left: 35px;
+        }
+
+        /* total interaction */
+
+        .interaction{
+            padding: 0px 15px 12px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .totalcount{
+            color: #222;
+            font-weight: 600;
+        }
+
+        /* caption */
+
+        .caption{
+            padding: 5px 15px 15px;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .caption strong{
+            margin-right: 5px;
+        }
+
+        .time{
+            padding: 0px 15px 15px;
+            font-size: 11px;
+            color: #999;
+        }
+
+        @media(max-width: 450px){
+            .main{
+                width: 100%;
+            }
+
+            .post-image{
+                height: 350px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+
+        <!-- profile section -->
+
+        <div class="header">
+            <img class="profile"
+            src="https://images.openai.com/static-rsc-4/MwvY5njgpPWVlX9Iy6XfKgteVKjd6MDNQwRqgrqmlmNcCdAhx9zVoBDB762o9RTUYq-vNetFsl0w_FW9Cg97uid5dkGCKGa9SOk6lxO5F5ol-wgLiiaTEg6A5zoghTjQ1cerzG5LVoWi_UILaFMmmQkXyZG7a4qpp9fOcz9UUSEIxWQ7LGUmKgG3rZSgLT1D?purpose=fullsize" alt="profile">
+            <div class="user-info">
+                <h3>Jason Duval</h3>
+                <p> Leonida, GTA VI</p>
+            </div>
+            <div class="dots">⋮</div>
+        </div>
+
+
+        <!-- post image -->
+        <img class="post-image"
+        src="https://images.openai.com/static-rsc-4/fXUd3f8W1JDKqDUnD8KB552oXY5PfoUv9HdYeXOXiy5uAHR1ck0Ilcv2D-WHq7BqNjqax2DqIauTKafV6zsCMmUb707p1kQzs5JQ5Fhi2Hus0yIj3zfXMGSZVfZL9i7KU4BiUtwgM0SOePVupW0UKB1FT1FwxCB2uNvOODnXJt_HKf1ZlhpyJe6SaNiOT9M2?purpose=fullsize"
+        alt="post image">
+
+        <!-- like and unlike buttons -->
+        <div class="actions">
+            <button class="btn1">
+                <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.6a5.5 5.5 0 0 0-.1-7.8z"/>
+                </svg>
+                <span class="likecount">0</span>
+            </button>
+
+
+            <button class="btn2">
+                <span class="unlikecount">0</span>
+            </button>
+        </div>
+
+        <div class="interaction">
+            <span class="totalcount">0</span>  Total Interaction
+        </div>
+        <div class="caption"><strong>Jason_Duval</strong>Not everyone is built for an ordinary life.<br>A man with a past, a dangerous future, and nothing to lose.<br>#JasonDuval #GTA6 #GrandTheftAutoVI #Leonida #RockstarGames #GTA</div>
+    </div>
+
+
+    <script>
+
+        let btn1 = document.querySelector('.btn1');
+        let displayLikes = document.querySelector('.likecount');
+
+        let btn2 = document.querySelector('.btn2');
+        let displayunLikes = document.querySelector('.unlikecount');
+
+        let totalcount = document.querySelector('.totalcount');
+
+        let countlike = 0;
+
+        btn1.onclick = function(){
+            countlike++;
+            displayLikes.textContent = countlike;
+            totalcount.textContent = countlike + countunlike;
+        }
+
+
+        let countunlike = 0;
+
+        btn2.onclick = function(){
+            countunlike++;
+            displayunLikes.textContent = countunlike;
+            totalcount.textContent = countlike + countunlike;
+        }
+
+    </script>
+
+</body>
+</html>
