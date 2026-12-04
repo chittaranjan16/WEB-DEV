@@ -6,11 +6,45 @@
     <title>Document_ Dom</title>
 
     <style>
+        .progress-ring {
+  --size: 120px;
+  --thickness: 12px;
+  --color: #2563eb;
+  --track: #e5e7eb;
 
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  background: conic-gradient(
+    var(--color) calc(var(--value) * 1%),
+    var(--track) 0
+  );
+}
+
+.progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: var(--thickness);
+  border-radius: 50%;
+  background: #ffffff; /* Match your page or card background */
+}
+
+.progress-ring span {
+  position: relative;
+  z-index: 1;
+}
     </style>
 </head>
 <body>
-    <h1>bom</h1>
+    <div class="progress-ring" style="--value: 65;" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+  <span>75%</span>
+</div>
 
     <script>
         console.log(window.innerHeight);

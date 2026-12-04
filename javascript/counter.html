@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Counter</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body{
+            background-color: rgb(34, 34, 34);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .main{
+            /* background-color: aliceblue; */
+            background: linear-gradient(90deg, #2525259f, #1a1919);
+            width: 500px;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 50px;
+            border-radius: 10px;
+        }
+
+        .box{
+            display: flex;
+            width: 100%;
+        }
+
+        h1,h2{
+            margin-bottom: 10px;
+            color: aliceblue;
+        }
+
+        button{
+            border-radius: 10px;
+            border: 1px solid white;
+        }
+
+        button:hover{
+            color: green;   
+        }
+        .btn1,.btn2,.btn4,.btn5,.reset{
+            width: 100%;
+            margin: 5px;
+            font-size: 18px;
+            padding: 5px;
+        }
+
+        .btn3{
+            width:98%;
+            margin: 5px;
+            font-size: 18px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h2>Counter Application</h2>
+        <h1>0</h1>
+        <div class="box">
+            <button class="btn1">+</button>
+            <button class="btn2">-</button>
+            <button class="btn3">5+</button>
+            <button class="btn4">5-</button>
+
+        </div>
+        <button class="reset">Reset</button>
+    </div>
+    
+
+    <script>
+        let btn1 = document.querySelector(".btn1");
+        let btn2 = document.querySelector(".btn2");
+        let btn4 = document.querySelector(".btn3");
+        let btn5 = document.querySelector(".btn4");
+
+
+        let reset = document.querySelector(".reset");
+
+        let h1 = document.querySelector("h1");
+
+        let count = 0;
+
+        function updateCounter(){
+
+            h1.textContent = count;
+
+            if(count > 0){
+                h1.style.color = "green";
+                document.body.style.backgroundColor="green"
+            }
+            else if(count < 0){
+                h1.style.color = "red";
+                document.body.style.backgroundColor="red"
+            }
+            else{
+                h1.style.color = "white";
+                document.body.style.backgroundColor="white"
+            }
+        }
+
+        btn1.addEventListener("click", function(){
+            count++;
+            updateCounter();
+        });
+
+        btn2.addEventListener("click", function(){
+            count--;
+            updateCounter();
+        });
+
+        btn4.addEventListener("click", function(){
+            count+=5;
+            updateCounter();
+        });
+
+        btn5.addEventListener("click", function(){
+            count-=5;
+            updateCounter();
+        });
+
+
+        reset.addEventListener("click", function(){
+            count = 0;
+            updateCounter();
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body{
+            background-color: rgb(238, 237, 237);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: aliceblue;
+        }
+
+        .main{
+            /* background-color: aliceblue; */
+            background-image:url(./1329876.png);
+            background-size: cover;
+            background-position: center;
+            width: 500px;
+            height: 700px;
+            padding: 10px;
+            display: flex;
+            justify-content:end;
+            align-items: center;
+            flex-direction: column;
+            padding: 50px;
+            border-radius: 10px;
+        }
+
+        .btn1,.btn2{
+            width: 100%;
+            margin: 5px;
+            font-size: 18px;
+            padding: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h1>INSTAGRAM</h1>
+        <h2 class="like">LIKE : <span class="likecount">  0</span></h2>
+        <button class="btn1">like</button>
+
+        <h2 class="unlike">UNLIKE : <span class="unlikecount">  0</span></h2>
+        <button class="btn2">unlike</button>
+
+        <h2 class="total">TOTAL : <span class="totalcount">  0</span></h2>
+    </div>
+    
+
+    <script>
+        let btn1 = document.querySelector('.btn1');
+        let displayLikes = document.querySelector('.likecount')
+
+        let btn2 = document.querySelector('.btn2');
+        let displayunLikes = document.querySelector('.unlikecount')
+
+        let totalcount = document.querySelector('.totalcount')
+
+        let countlike = 0;
+
+        btn1.onclick=function(){
+            countlike++;
+            displayLikes.textContent=countlike;
+            totalcount.textContent=countlike+countunlike;
+        }
+
+
+        let countunlike=0;
+
+        btn2.onclick=function(){
+            countunlike++;
+            displayunLikes.textContent=countunlike;
+            totalcount.textContent=countlike+countunlike;
+        }
+
+
+        
+    </script>
+</body>
+</html>

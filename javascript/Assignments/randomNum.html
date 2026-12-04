@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #101110;
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 85%;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+
+    main {
+        margin-top: 65px;
+    }
+
+
+    .number-section {
+        background: #191c19;
+        border: 1px solid #303530;
+        border-radius: 18px;
+        padding: 45px;
+        text-align: center;
+    }
+
+    .label {
+        color: #929b90;
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .number-section h2 {
+        font-size: 100px;
+        color: #f8f8f7;
+        margin: 25px 0;
+        font-weight: 700;
+    }
+
+    button {
+        background: #f1f1f0;
+        color: #101110;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+
+
+    .result-section {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    .result-card {
+        background: #191c19;
+        border: 1px solid #303530;
+        border-radius: 15px;
+        padding: 30px;
+        transition: 0.3s;
+    }
+
+
+    .result-card p {
+        color: #929b90;
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .result-card h3 {
+        font-size: 28px;
+        color: #f0f1ef;
+        margin: 25px 0 10px;
+    }
+
+    .result-card span {
+        color: #777d77;
+        font-size: 13px;
+    }
+
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <main>
+            <section class="number-section">
+                <p class="label">GENERATED NUMBER</p>
+                <h2 id="number">--</h2>
+                <button id="generateBtn">Generate Number</button>
+            </section>
+
+            <section class="result-section">
+                <div class="result-card">
+                    <p>01 / PRIME CHECK</p>
+                    <h3 id="prime">Waiting...</h3>
+                </div>
+
+                <div class="result-card">
+                    <p>02 / EVEN OR ODD</p>
+                    <h3 id="evenOdd">Waiting...</h3>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+    <script>
+        
+    let btn = document.querySelector("#generateBtn");
+    let number = document.querySelector("#number");
+    let primeN = document.querySelector("#prime");
+    let evenOddn = document.querySelector("#evenOdd");
+
+
+    btn.addEventListener('click',function(){
+
+        let num = random();
+
+        primeN.textContent = prime(num);
+        evenOddn.textContent = evenOdd(num);
+        number.textContent = num;
+
+    });
+
+
+    // generate random number
+    function random(){
+        let randomNum = Math.floor(Math.random() * 200);
+        return randomNum;
+    }
+
+
+    // checks whether num is prime or not
+    function prime(num){
+
+        let n = num;
+
+        if(n <= 1) return "NOT PRIME";
+
+        for(let i = 2 ; i <= n/2 ; i++ ){
+            if(n%i==0){
+                return "NOT PRIME";
+            }
+        }
+
+        return "PRIME";
+    }
+
+
+    // checks even or odd
+    function evenOdd(num){
+
+        let n = num;
+
+        if(n%2 == 0){
+            return "EVEN";
+        }
+        else return "ODD";
+    }       
+    </script>
+</body>
+</html>

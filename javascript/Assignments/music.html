@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #241d18;
+            padding: 20px;
+        }
+
+        .player-frame {
+            position: relative;
+            width: 390px;
+            height: 390px;
+            padding: 16px;
+            border-radius: 44px;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+
+        .player-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px;
+            background-color: #241d18;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .cover-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            z-index: 0;
+        }
+
+        /* Subtle top and bottom gradients so pills, timers, and controls stay crisp */
+        .player-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(15, 12, 10, 0.35) 0%,
+                rgba(15, 12, 10, 0.05) 35%,
+                rgba(15, 12, 10, 0.25) 68%,
+                rgba(12, 9, 7, 0.82) 100%
+            );
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .top-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .artist-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 16px 5px 6px;
+            border-radius: 999px;
+            background: rgba(34, 29, 25, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .artist-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .artist-meta {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .artist-name {
+            color: #f5f5f5;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .artist-handle {
+            color: rgba(245, 245, 245, 0.65);
+            font-size: 12px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(34, 29, 25, 0.65);
+            backdrop-filter: blur(14px);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .icon-btn:hover {
+            background: rgba(52, 45, 40, 0.8);
+            transform: scale(1.04);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.96);
+        }
+
+        .icon-btn.liked {
+            color: #ff4d6d;
+        }
+
+        .bottom-controls {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 0 4px 2px;
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.92);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.25);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            width: 42%;
+            height: 100%;
+            border-radius: 999px;
+            background: #ffffff;
+            transition: width 0.15s linear;
+        }
+
+        .transport-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 44px;
+            padding-top: 2px;
+        }
+
+        .transport-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 8px;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .transport-btn:hover {
+            opacity: 0.82;
+            transform: scale(1.08);
+        }
+
+        .transport-btn:active {
+            transform: scale(0.94);
+        }
+    </style>
+</head>
+<body>
+    <div class="player-frame">
+        <div class="player-card">
+            
+            <img
+                class="cover-art"
+                src="https://preview.redd.it/starboy-album-cover-colourised-v0-63bfaan13gd81.jpg?auto=webp&s=11a815f8c78324665fbbf15281e485b191dc3305"
+                alt="Track artwork"
+            >
+
+            <div class="top-bar">
+                
+
+                <div class="top-actions">
+                    <button class="icon-btn share-btn" type="button" aria-label="Share">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 15V3"></path>
+                            <path d="m7 8 5-5 5 5"></path>
+                            <path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"></path>
+                        </svg>
+                    </button>
+
+                    <button class="icon-btn like-btn" type="button" aria-label="Like">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bottom-controls">
+                <div class="time-row">
+                    <span class="elapsed-time">0:32</span>
+                    <span class="remaining-time">-1:21</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <div class="transport-row">
+                    <button class="transport-btn prev-btn" type="button" aria-label="Previous track">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 6h2.2v12H6zm3.5 6 8.5 6V6z"></path>
+                        </svg>
+                    </button>
+
+                    <button class="transport-btn play-btn" type="button" aria-label="Play or pause">
+                        <svg class="play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5.5v13l11-6.5z"></path>
+                        </svg>
+                    </button>
+
+                    <button class="transport-btn next-btn" type="button" aria-label="Next track">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 18l8.5-6L6 6v12zM15.8 6v12H18V6h-2.2z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+    </script>
+</body>
+</html>
