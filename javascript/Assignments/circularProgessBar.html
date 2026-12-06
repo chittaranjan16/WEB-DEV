@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>timer</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body{
+            background-color: rgb(34, 34, 34);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .ring {
+        --p: 40%;
+        width: 200px;
+        height: 200px;
+        padding: 6px; /* Border thickness */
+        border-radius: 20px; /* Change to 50% for a circle */
+        background: conic-gradient(#38bdf8 var(--p), #1e293b 0);
+        }
+
+        .inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 14px; /* Outer radius minus padding */
+        background: #0f172a;
+        color: white;
+        display: grid;
+        place-items: center;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="ring" id="ring">
+        <div class="inner">
+        <span id="time">50s</span>
+        <button id="btn">Start</button>
+  </div>
+</div>
+</body>
+</html>

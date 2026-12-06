@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body{
+            background-color: rgb(34, 34, 34);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .main{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 50px;
+            border-radius: 10px;
+        }
+
+        .container{
+            display: flex;
+            align-items: center;
+            justify-content:center;
+        }
+
+        .img{
+            background-color: rgb(15, 120, 211);
+            width: 700px;
+            height: 500px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .btn{
+            width: 60px;
+            height: 40px;
+            font-size: 35px;
+            margin: 20px;
+            border-radius: 10px;
+            border: 0;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="container">
+            <button class="btn left"><</button>
+            <div class="img"></div>
+            <button class="btn right">></button>
+        </div>
+    </div>
+    
+    
+    <script>
+        let left = document.querySelector(".left")
+        let right = document.querySelector(".right")
+        let img1 = document.querySelector(".img")
+
+        let index = 1;
+        let totalImages = 5;
+
+        let changeImage = function(){
+            img1.style.backgroundImage = `url('./images/${index}.jpg')`;
+        }
+
+
+        right.addEventListener('click',function(){
+            index++;
+            if(index > totalImages){
+                index = 1;
+            }
+            changeImage();
+
+        })
+
+        left.addEventListener('click',function(){
+            index--;
+            if(index < 1){
+                index = totalImages;
+            }
+            changeImage();
+        })
+        changeImage();
+
+    </script>
+</body>
+</html>

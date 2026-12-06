@@ -11,12 +11,12 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
         }
 
         .container {
             height: 100vh;
             background-color: rgb(17, 17, 17);
-
             display: flex;
             justify-content: center;
             align-items: center;
@@ -26,23 +26,19 @@
             background-color: rgb(27, 27, 27);
             border-radius: 10px;
             width: 300px;
-            height: 300px;
-
+            height: 350px;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
+            gap: 25px;
         }
 
         .circle {
             height: 170px;
             width: 170px;
             border-radius: 50%;
-
-            background: conic-gradient(
-                #ff5252 0% 90%,
-                #444 0% 100%
-            );
-
+            background: conic-gradient(#ff5252 0% 100%, #444 100% 100%);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -53,16 +49,48 @@
             width: 145px;
             border-radius: 50%;
             background-color: rgb(27, 27, 27);
-
             display: flex;
             justify-content: center;
             align-items: center;
-
             color: white;
             font-size: 28px;
             font-weight: bold;
         }
 
+        #timerDisplay {
+            cursor: pointer;
+        }
+
+        #timeInput {
+            display: none;
+            width: 115px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #ff5252;
+            color: white;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #e64545;
+        }
     </style>
 </head>
 <body>
@@ -72,12 +100,206 @@
 
             <div class="circle">
                 <div class="inner-circle">
-                    25:00
+                    <span id="timerDisplay">25:00</span>
+                    <input type="text" id="timeInput" value="25:00">
                 </div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn">Start</button>
+                <button id="pauseBtn">Pause</button>
+                <button id="resetBtn">Reset</button>
             </div>
 
         </div>
     </div>
 
+    <script>
+
+        let timerDisplay = document.querySelector("#timerDisplay");
+        let timeInput = document.querySelector("#timeInput");
+        let circle = document.querySelector(".circle");
+
+        let startBtn = document.querySelector("#startBtn");
+        let pauseBtn = document.querySelector("#pauseBtn");
+        let resetBtn = document.querySelector("#resetBtn");
+
+
+        let initialTime = 25 * 60;
+        let timeLeft = initialTime;
+        let timer = null;
+
+
+        function updateTimer() {
+
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+
+            minutes = String(minutes).padStart(2, "0");
+            seconds = String(seconds).padStart(2, "0");
+
+            timerDisplay.textContent = `${minutes}:${seconds}`;
+            updateProgress();
+        }
+
+
+        // UPDATE CIRCULAR PROGRESS RING
+        function updateProgress() {
+
+            let progress = (timeLeft / initialTime) * 100;
+
+            circle.style.background = `conic-gradient(
+                #ff5252 0% ${progress}%,
+                #444 ${progress}% 100%
+            )`;
+        }
+
+
+        // START TIMER
+        function startTimer() {
+            // Prevent multiple intervals
+            if (timer !== null || timeLeft <= 0) {
+                return;
+            }
+            timer = setInterval(function() {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimer();
+                } else {
+                    clearInterval(timer);
+                    timer = null;
+                }
+
+            }, 1000);
+        }
+
+
+        function pauseTimer() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+
+        function resetTimer() {
+
+            clearInterval(timer);
+            timer = null;
+
+            timeLeft = initialTime;
+            updateTimer();
+        }
+
+
+        // SHOW INPUT WHEN TIMER IS CLICKED
+        timerDisplay.addEventListener("click", function() {
+
+            // Do not allow editing while timer is running
+
+            if (timer !== null) {
+                return;
+            }
+
+            timerDisplay.style.display = "none";
+            timeInput.style.display = "block";
+
+            timeInput.value = timerDisplay.textContent;
+            timeInput.focus();
+            timeInput.select();
+        });
+
+
+        // SAVE CUSTOM TIMER VALUE
+        function setCustomTime() {
+
+            let value = timeInput.value.trim();
+            let parts = value.split(":");
+
+            let minutes = Number(parts[0]);
+            let seconds = Number(parts[1]);
+
+            // Validate user input
+            if (
+                parts.length !== 2 ||
+                parts[0] === "" ||
+                parts[1] === "" ||
+                !/^\d+$/.test(parts[0]) ||
+                !/^\d+$/.test(parts[1]) ||
+                minutes > 99 ||
+                seconds > 59 ||
+                (minutes === 0 && seconds === 0)
+            ) {
+                alert("Enter valid time like 25:00");
+                timeInput.value = timerDisplay.textContent;
+                return;
+            }
+            initialTime = (minutes * 60) + seconds;
+            timeLeft = initialTime;
+            updateTimer();
+
+            timerDisplay.style.display = "block";
+            timeInput.style.display = "none";
+        }
+
+
+        // SAVE TIME WHEN ENTER IS PRESSED
+        timeInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                setCustomTime();
+            }
+            // Escape cancels editing
+            if (event.key === "Escape") {
+                timeInput.value = timerDisplay.textContent;
+                timerDisplay.style.display = "block";
+                timeInput.style.display = "none";
+            }
+        });
+
+
+        // SAVE TIME WHEN INPUT LOSES FOCUS
+        timeInput.addEventListener("blur", function() {
+
+            if (timeInput.style.display !== "none") {
+                setCustomTime();
+            }
+        });
+
+
+        
+        startBtn.addEventListener("click", startTimer);
+        pauseBtn.addEventListener("click", pauseTimer);
+        resetBtn.addEventListener("click", resetTimer);
+
+
+        updateTimer();
+
+
+        // TEST CASES
+
+        // Default timer: 25:00
+        // Change timer to 40:30 and press Enter
+        // Expected timer: 40:30
+
+        // Click Start
+        // Expected: Countdown starts
+
+        // Click Pause
+        // Expected: Countdown stops
+
+        // Click Start again
+        // Expected: Countdown resumes
+
+        // Click Reset
+        // Expected: Returns to 40:30
+
+        // Try entering 25:90
+        // Expected: Invalid time alert
+
+        // Try entering 00:00
+        // Expected: Invalid time alert
+
+        // Press Escape while editing
+        // Expected: Cancels editing
+
+    </script>
 </body>
 </html>
