@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17 — Asynchronous JavaScript Notes</title>
+    <style>
+        :root {
+            --bg: #0b0f17;
+            --surface: #131a26;
+            --surface-2: #1a2333;
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --code-bg: #090d14;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 290px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 24px 18px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+        .sidebar h3 {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+        .sidebar ul {
+            list-style: none;
+        }
+        .sidebar li {
+            margin-bottom: 6px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .sidebar a:hover {
+            background: var(--accent-glow);
+            color: var(--text);
+        }
+        .container {
+            flex: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 36px 28px 80px;
+        }
+        header.hero {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+        header.hero h1 {
+            font-size: 1.75rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        header.hero .badge {
+            display: inline-block;
+            background: var(--accent-glow);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        header.hero pre {
+            font-family: ui-monospace, Consolas, "Courier New", monospace;
+            font-size: 0.85rem;
+            color: var(--muted);
+            white-space: pre-wrap;
+            margin-top: 12px;
+            background: var(--code-bg);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .note-box {
+            background: var(--surface-2);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 14px 0;
+        }
+        .note-box pre {
+            font-family: ui-monospace, Consolas, "Courier New", monospace;
+            font-size: 0.88rem;
+            white-space: pre-wrap;
+            color: var(--text);
+            line-height: 1.55;
+        }
+        .code-wrapper {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin: 14px 0;
+            overflow: hidden;
+        }
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-family: ui-monospace, Consolas, monospace;
+        }
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 3px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        pre.code-block {
+            padding: 16px;
+            overflow-x: auto;
+            font-family: ui-monospace, Consolas, "Courier New", monospace;
+            font-size: 0.88rem;
+            color: #a5d6ff;
+            line-height: 1.55;
+        }
+        @media (max-width: 860px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <h3>Contents</h3>
+        <ul>
+            <li><a href="#sec-1">01. SYNCHRONOUS VS ASYNCHRONOUS JAVASCRIPT</a></li><li><a href="#sec-2">02. CALL STACK</a></li><li><a href="#sec-3">03. WEB APIs</a></li><li><a href="#sec-4">04. CALLBACK QUEUE (TASK QUEUE)</a></li><li><a href="#sec-5">05. EVENT LOOP</a></li><li><a href="#sec-6">06. setTimeout()</a></li><li><a href="#sec-7">07. setInterval()</a></li><li><a href="#sec-8">08. CALLBACKS</a></li><li><a href="#sec-9">09. CALLBACK HELL</a></li><li><a href="#sec-10">10. PROMISES</a></li><li><a href="#sec-11">11. PROMISE CHAINING</a></li><li><a href="#sec-12">12. ASYNC AND AWAIT</a></li><li><a href="#sec-13">13. PROMISE.ALL()</a></li><li><a href="#sec-14">14. PROMISE.RACE()</a></li><li><a href="#sec-15">15. PROMISE.ALLSETTLED()</a></li><li><a href="#sec-16">16. PROMISE.ALL() vs PROMISE.RACE() vs PROMISE.ALLSETTLED()</a></li><li><a href="#sec-17">17. COMMON MISTAKES</a></li><li><a href="#sec-18">18. QUICK REVISION</a></li><li><a href="#sec-19">19. PRACTICE QUESTIONS (TRY BEFORE CHECKING ANSWERS)</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+        <header class="hero">
+            <span class="badge">JavaScript Study Notes</span>
+            <h1>17 — Asynchronous JavaScript</h1>
+            <pre>===============================================================================
+17_ASYNCHRONOUS_JAVASCRIPT
+===============================================================================
+
+TOPICS
+1. Synchronous vs Asynchronous JavaScript
+2. Call Stack
+3. Web APIs
+4. Callback Queue (Task Queue)
+5. Event Loop
+6. setTimeout()
+7. setInterval()
+8. Callbacks
+9. Callback Hell
+10. Promises
+11. Promise Chaining
+12. async and await
+13. Promise.all()
+14. Promise.race()
+15. Promise.allSettled()
+
+HOW TO USE THESE NOTES
+- Read the explanation and trace the output before running each example.
+- Examples are independent. Run one example at a time.
+- Browser examples use console.log().
+- setTimeout() and Promise examples are asynchronous, so output order matters.
+===============================================================================</pre>
+        </header>
+
+        
+    <section id="sec-1" class="card">
+        <h2>01. SYNCHRONOUS VS ASYNCHRONOUS JAVASCRIPT</h2>
+        <div class="note-box"><pre>SYNCHRONOUS
+- JavaScript normally executes one statement at a time, in order.
+- The next statement waits until the current statement finishes.
+- This is also called blocking execution when a task prevents later work.
+
+Example output: A, B, C</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>console.log(&quot;A&quot;);
+console.log(&quot;B&quot;);
+console.log(&quot;C&quot;);</code></pre></div>
+<div class="note-box"><pre>ASYNCHRONOUS
+- A time-consuming operation can be started without making the whole program
+  wait for it to finish.
+- JavaScript can continue executing other code.
+- When the asynchronous operation is ready, its callback/promise continuation
+  is scheduled to run.
+
+Example output: Start, End, Timer finished</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>console.log(&quot;Start&quot;);
+
+setTimeout(function () {
+    console.log(&quot;Timer finished&quot;);
+}, 1000);
+
+console.log(&quot;End&quot;);</code></pre></div>
+<div class="note-box"><pre>IMPORTANT
+- Asynchronous does not mean JavaScript executes two lines of JavaScript
+  simultaneously.
+- JavaScript code in one execution context generally runs one piece at a time.
+- The browser/runtime provides APIs for timers, network requests, and other work.</pre></div>
+    </section>
+    
+    <section id="sec-2" class="card">
+        <h2>02. CALL STACK</h2>
+        <div class="note-box"><pre>CALL STACK
+- A stack is a Last In, First Out (LIFO) data structure.
+- JavaScript uses the call stack to keep track of functions being executed.
+- When a function is called, a stack frame is pushed onto the stack.
+- When the function returns, its frame is popped off the stack.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>function first() {
+    console.log(&quot;Inside first&quot;);
+    second();
+    console.log(&quot;Back inside first&quot;);
+}
+
+function second() {
+    console.log(&quot;Inside second&quot;);
+}
+
+first();</code></pre></div>
+<div class="note-box"><pre>Execution order:
+1. first() is pushed onto the call stack.
+2. first() calls second(); second() is pushed.
+3. second() runs and is popped.
+4. first() continues and then is popped.
+
+Expected output:
+Inside first
+Inside second
+Back inside first</pre></div>
+    </section>
+    
+    <section id="sec-3" class="card">
+        <h2>03. WEB APIs</h2>
+        <div class="note-box"><pre>WEB APIs
+- Features provided by the browser environment, not by the JavaScript language
+  itself.
+- Examples include:
+  - setTimeout() and setInterval()
+  - DOM APIs
+  - fetch()
+  - Browser event handling
+
+In Node.js, similar runtime features are provided by Node APIs.
+
+Example:
+- setTimeout() registers a timer with the runtime.
+- JavaScript continues running the remaining synchronous code.
+- When the timer is ready, its callback is queued for later execution.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>console.log(&quot;One&quot;);
+
+setTimeout(function () {
+    console.log(&quot;Timer callback&quot;);
+}, 0);
+
+console.log(&quot;Two&quot;);</code></pre></div>
+<div class="note-box"><pre>Expected output:
+One
+Two
+Timer callback
+
+A delay of 0 does NOT mean the callback runs immediately.
+It means the callback becomes eligible to run after the timer threshold,
+and it still has to wait for the call stack and event loop.</pre></div>
+    </section>
+    
+    <section id="sec-4" class="card">
+        <h2>04. CALLBACK QUEUE (TASK QUEUE)</h2>
+        <div class="note-box"><pre>CALLBACK QUEUE
+- Also called the task queue or macrotask queue in common explanations.
+- It holds callbacks that are ready to run after their asynchronous work.
+- A callback does not interrupt currently running synchronous JavaScript.
+- The event loop coordinates when queued callbacks can run.
+
+Examples of tasks commonly scheduled in the task queue:
+- setTimeout callbacks
+- setInterval callbacks
+- Many browser event callbacks
+
+Note:
+Promise .then(), .catch(), and .finally() callbacks use the microtask queue,
+not the task/callback queue.</pre></div>
+    </section>
+    
+    <section id="sec-5" class="card">
+        <h2>05. EVENT LOOP</h2>
+        <div class="note-box"><pre>EVENT LOOP
+- The event loop coordinates the call stack and the runtime&#x27;s task queues.
+- It allows asynchronous callbacks to run when the call stack is clear.
+- Promise reactions are microtasks and are given priority over the next task.
+- After a task finishes, the runtime generally drains the microtask queue before
+  moving on to another task (with browser rendering details in between).
+
+SIMPLIFIED FLOW
+1. Run synchronous JavaScript on the call stack.
+2. Asynchronous work is handled by browser/runtime APIs.
+3. When ready, callbacks are scheduled in the appropriate queue.
+4. When the call stack is empty, the event loop allows queued work to run.
+5. Microtasks are processed before the next task is taken.
+
+Example: predict the output.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>console.log(&quot;Start&quot;);
+
+setTimeout(function () {
+    console.log(&quot;Timeout&quot;);
+}, 0);
+
+Promise.resolve().then(function () {
+    console.log(&quot;Promise&quot;);
+});
+
+console.log(&quot;End&quot;);</code></pre></div>
+<div class="note-box"><pre>Expected output:
+Start
+End
+Promise
+Timeout
+
+Why?
+- Start and End are synchronous.
+- The Promise .then() callback is a microtask.
+- The timer callback is a task.
+- Microtasks are processed before the next task.</pre></div>
+    </section>
+    
+    <section id="sec-6" class="card">
+        <h2>06. setTimeout()</h2>
+        <div class="note-box"><pre>setTimeout(callback, delay)
+- Runs a callback once after at least the specified delay.
+- Delay is measured in milliseconds.
+- 1000 milliseconds = 1 second.
+- The callback may run later than the requested delay if the runtime is busy.
+
+SYNTAX:
+setTimeout(function () {
+    // code
+}, delayInMilliseconds);</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>setTimeout(function () {
+    console.log(&quot;Runs once after approximately 2 seconds&quot;);
+}, 2000);
+
+
+// Store the timer ID so the timer can be cancelled.
+const timeoutId = setTimeout(function () {
+    console.log(&quot;This message will not appear if cancelled in time&quot;);
+}, 3000);
+
+// clearTimeout(timeoutId); // Uncomment to cancel the timer.</code></pre></div>
+<div class="note-box"><pre>COMMON USES
+- Delaying a message
+- Running an action after a short wait
+- Debouncing user input (usually with clearTimeout)</pre></div>
+    </section>
+    
+    <section id="sec-7" class="card">
+        <h2>07. setInterval()</h2>
+        <div class="note-box"><pre>setInterval(callback, delay)
+- Repeatedly schedules a callback at approximately the specified interval.
+- Delay is measured in milliseconds.
+- It continues until clearInterval() is called.
+
+SYNTAX:
+const intervalId = setInterval(function () {
+    // repeated code
+}, delayInMilliseconds);
+
+clearInterval(intervalId) stops the interval.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>// Example: a counter that stops after 5 ticks.
+let count = 0;
+
+const intervalId = setInterval(function () {
+    count++;
+    console.log(&quot;Count:&quot;, count);
+
+    if (count === 5) {
+        clearInterval(intervalId);
+        console.log(&quot;Interval stopped&quot;);
+    }
+}, 1000);</code></pre></div>
+<div class="note-box"><pre>setTimeout() vs setInterval()
+
+setTimeout()                 setInterval()
+Runs once                     Repeats
+Use clearTimeout()            Use clearInterval()
+Schedules one callback        Repeatedly schedules callbacks
+
+IMPORTANT:
+- setInterval timing is not perfectly exact.
+- If work takes longer than the interval, callbacks may be delayed.
+- For repeated work that must wait for the previous work to finish, a recursive
+  setTimeout() can be more suitable.</pre></div>
+    </section>
+    
+    <section id="sec-8" class="card">
+        <h2>08. CALLBACKS</h2>
+        <div class="note-box"><pre>CALLBACK
+- A callback is a function passed as an argument to another function.
+- The receiving function decides when to call it.
+- Callbacks can be synchronous or asynchronous.
+
+SIMPLE SYNCHRONOUS CALLBACK:</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>function greet(name, callback) {
+    console.log(&quot;Hello&quot;, name);
+    callback();
+}
+
+function sayWelcome() {
+    console.log(&quot;Welcome to JavaScript&quot;);
+}
+
+greet(&quot;Aman&quot;, sayWelcome);</code></pre></div>
+<div class="note-box"><pre>ASYNCHRONOUS CALLBACK:</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>function getData(callback) {
+    setTimeout(function () {
+        const data = &quot;Data received&quot;;
+        callback(data);
+    }, 1000);
+}
+
+getData(function (result) {
+    console.log(result);
+});</code></pre></div>
+<div class="note-box"><pre>Remember:
+- A callback is not automatically asynchronous.
+- It is asynchronous only when it is called later as part of asynchronous work.</pre></div>
+    </section>
+    
+    <section id="sec-9" class="card">
+        <h2>09. CALLBACK HELL</h2>
+        <div class="note-box"><pre>CALLBACK HELL
+- Happens when many callbacks are nested inside one another.
+- Code becomes deeply indented and difficult to read, debug, and maintain.
+- It can also make error handling complicated.
+
+ILLUSTRATION:</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>function stepOne(callback) {
+    setTimeout(function () {
+        console.log(&quot;Step 1 completed&quot;);
+        callback();
+    }, 500);
+}
+
+function stepTwo(callback) {
+    setTimeout(function () {
+        console.log(&quot;Step 2 completed&quot;);
+        callback();
+    }, 500);
+}
+
+function stepThree(callback) {
+    setTimeout(function () {
+        console.log(&quot;Step 3 completed&quot;);
+        callback();
+    }, 500);
+}
+
+stepOne(function () {
+    stepTwo(function () {
+        stepThree(function () {
+            console.log(&quot;All steps completed&quot;);
+        });
+    });
+});</code></pre></div>
+<div class="note-box"><pre>The nested structure above illustrates callback nesting.
+Promises and async/await provide cleaner ways to express sequences of
+asynchronous operations.</pre></div>
+    </section>
+    
+    <section id="sec-10" class="card">
+        <h2>10. PROMISES</h2>
+        <div class="note-box"><pre>PROMISE
+- A Promise is an object representing the eventual success or failure of an
+  asynchronous operation.
+- It can be in one of three states:
+
+1. pending   - operation has not completed yet
+2. fulfilled - operation completed successfully
+3. rejected  - operation failed
+
+A Promise is settled when it becomes fulfilled or rejected.
+A settled Promise does not change state again.
+
+SYNTAX:
+const promise = new Promise((resolve, reject) =&gt; {
+    // asynchronous operation
+    resolve(value); // success
+    // reject(error); // failure
+});
+
+- resolve() fulfills the Promise.
+- reject() rejects the Promise.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>const myPromise = new Promise(function (resolve, reject) {
+    const success = true;
+
+    setTimeout(function () {
+        if (success) {
+            resolve(&quot;Operation successful&quot;);
+        } else {
+            reject(&quot;Something went wrong&quot;);
+        }
+    }, 1000);
+});
+
+myPromise
+    .then(function (result) {
+        console.log(result);
+    })
+    .catch(function (error) {
+        console.log(error);
+    })
+    .finally(function () {
+        console.log(&quot;Promise finished&quot;);
+    });</code></pre></div>
+<div class="note-box"><pre>IMPORTANT METHODS
+then()    - handles fulfillment; returns a new Promise
+catch()   - handles rejection; returns a new Promise
+finally() - runs after settlement, whether fulfilled or rejected
+
+A Promise executor function runs immediately when the Promise is constructed.</pre></div>
+    </section>
+    
+    <section id="sec-11" class="card">
+        <h2>11. PROMISE CHAINING</h2>
+        <div class="note-box"><pre>PROMISE CHAINING
+- Attach multiple .then() calls one after another.
+- Return a value from one .then() to pass it to the next .then().
+- Return another Promise to make the next step wait for it.
+- Throwing an error or returning a rejected Promise sends control to catch().</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>function getNumber() {
+    return new Promise(function (resolve) {
+        setTimeout(function () {
+            resolve(10);
+        }, 500);
+    });
+}
+
+getNumber()
+    .then(function (number) {
+        console.log(&quot;Number:&quot;, number);
+        return number * 2;
+    })
+    .then(function (result) {
+        console.log(&quot;Doubled:&quot;, result);
+        return result + 5;
+    })
+    .then(function (finalResult) {
+        console.log(&quot;Final result:&quot;, finalResult);
+    })
+    .catch(function (error) {
+        console.log(&quot;Error:&quot;, error);
+    });</code></pre></div>
+<div class="note-box"><pre>Expected values:
+Number: 10
+Doubled: 20
+Final result: 25
+
+COMMON MISTAKE:
+Forgetting return:
+.then(result =&gt; {
+    doSomething(result);
+    // Without return, the next .then() receives undefined.
+})</pre></div>
+    </section>
+    
+    <section id="sec-12" class="card">
+        <h2>12. ASYNC AND AWAIT</h2>
+        <div class="note-box"><pre>async
+- Put async before a function to make it return a Promise.
+- Returning a normal value from an async function fulfills its Promise
+  with that value.
+- Throwing an error rejects the returned Promise.
+
+await
+- Can be used inside an async function (and at top level in supported
+  JavaScript modules).
+- Pauses that async function until the awaited Promise settles.
+- It does NOT block the entire JavaScript thread.
+
+SYNTAX:
+async function functionName() {
+    const result = await somePromise;
+}</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>function fetchUser() {
+    return new Promise(function (resolve) {
+        setTimeout(function () {
+            resolve({ id: 1, name: &quot;Aman&quot; });
+        }, 1000);
+    });
+}
+
+async function displayUser() {
+    console.log(&quot;Fetching user...&quot;);
+
+    try {
+        const user = await fetchUser();
+        console.log(user);
+    } catch (error) {
+        console.log(&quot;Error:&quot;, error);
+    }
+}
+
+displayUser();</code></pre></div>
+<div class="note-box"><pre>ASYNC/AWAIT WITH ERROR HANDLING
+- Use try/catch to handle a rejected Promise when awaiting it.
+- Use finally when cleanup should happen regardless of success or failure.
+
+PROMISE CHAINING vs ASYNC/AWAIT
+
+Promise chaining:
+getData()
+    .then(data =&gt; processData(data))
+    .catch(error =&gt; console.log(error));
+
+Async/await:
+async function run() {
+    try {
+        const data = await getData();
+        processData(data);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+Both approaches work with Promises. async/await often reads more like
+step-by-step synchronous code.</pre></div>
+    </section>
+    
+    <section id="sec-13" class="card">
+        <h2>13. PROMISE.ALL()</h2>
+        <div class="note-box"><pre>Promise.all(iterable)
+- Accepts an iterable, commonly an array, of Promises/values.
+- Fulfills when ALL input Promises fulfill.
+- The result is an array of values in the same order as the inputs.
+- Rejects as soon as one input Promise rejects.
+- It does not automatically cancel the other operations.
+
+USE CASE:
+Run independent asynchronous tasks together and wait for all results.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>const promiseA = Promise.resolve(&quot;A&quot;);
+const promiseB = Promise.resolve(&quot;B&quot;);
+const promiseC = Promise.resolve(&quot;C&quot;);
+
+Promise.all([promiseA, promiseB, promiseC])
+    .then(function (results) {
+        console.log(&quot;Promise.all:&quot;, results);
+    })
+    .catch(function (error) {
+        console.log(&quot;One promise failed:&quot;, error);
+    });</code></pre></div>
+    </section>
+    
+    <section id="sec-14" class="card">
+        <h2>14. PROMISE.RACE()</h2>
+        <div class="note-box"><pre>Promise.race(iterable)
+- Settles with the result of the first input Promise that settles.
+- &quot;Settles&quot; means either fulfills OR rejects.
+- It does not mean the first successful Promise.
+- It does not automatically cancel the remaining operations.
+
+USE CASE:
+Choose the first completed result, or implement a timeout race.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>const fastPromise = new Promise(function (resolve) {
+    setTimeout(function () {
+        resolve(&quot;Fast result&quot;);
+    }, 500);
+});
+
+const slowPromise = new Promise(function (resolve) {
+    setTimeout(function () {
+        resolve(&quot;Slow result&quot;);
+    }, 1500);
+});
+
+Promise.race([fastPromise, slowPromise])
+    .then(function (result) {
+        console.log(&quot;Promise.race:&quot;, result);
+    })
+    .catch(function (error) {
+        console.log(&quot;Race rejected:&quot;, error);
+    });</code></pre></div>
+    </section>
+    
+    <section id="sec-15" class="card">
+        <h2>15. PROMISE.ALLSETTLED()</h2>
+        <div class="note-box"><pre>Promise.allSettled(iterable)
+- Waits until every input Promise has settled.
+- It fulfills with an array of outcome objects.
+- It does not reject just because one input Promise rejects.
+
+Each outcome object has:
+- status: &quot;fulfilled&quot; or &quot;rejected&quot;
+- value: present when fulfilled
+- reason: present when rejected
+
+USE CASE:
+When you need to know the result of every operation, even if some fail.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>const taskOne = Promise.resolve(&quot;Task 1 success&quot;);
+
+const taskTwo = Promise.reject(&quot;Task 2 failed&quot;);
+
+const taskThree = Promise.resolve(&quot;Task 3 success&quot;);
+
+Promise.allSettled([taskOne, taskTwo, taskThree])
+    .then(function (results) {
+        console.log(&quot;Promise.allSettled:&quot;, results);
+    });</code></pre></div>
+    </section>
+    
+    <section id="sec-16" class="card">
+        <h2>16. PROMISE.ALL() vs PROMISE.RACE() vs PROMISE.ALLSETTLED()</h2>
+        <div class="note-box"><pre>METHOD                 WHEN DOES IT SETTLE?              RESULT
+Promise.all()          All fulfill, OR one rejects       Values in input order;
+                                                         rejects on first rejection
+
+Promise.race()         First input settles               First fulfillment value
+                                                         OR first rejection reason
+
+Promise.allSettled()   All inputs settle                 Outcome object for each
+                                                         input; normally fulfills
+
+QUICK MEMORY:
+- all       = every task must succeed
+- race      = first task to settle wins
+- allSettled= wait for every task, success or failure
+
+Related method:
+Promise.any()
+- Fulfills as soon as the first input fulfills.
+- Rejects with AggregateError only if all inputs reject.
+- Unlike race(), it ignores individual rejections while waiting for a success.</pre></div>
+    </section>
+    
+    <section id="sec-17" class="card">
+        <h2>17. COMMON MISTAKES</h2>
+        <div class="note-box"><pre>1. Assuming setTimeout(callback, 0) runs immediately.
+  - It schedules a task; synchronous code and microtasks run first.
+
+2. Assuming async/await blocks all JavaScript.
+- await pauses the current async function, not the whole JavaScript thread.
+
+3. Forgetting to return a value in a Promise chain.
+- The next .then() may receive undefined.
+
+4. Forgetting catch() or try/catch.
+- Rejections may become unhandled.
+
+5. Confusing Promise.race() with Promise.any().
+- race() chooses the first settled result (success or failure).
+  - any() chooses the first fulfilled result.
+
+6. Thinking Promise.all() cancels other tasks after a rejection.
+- It rejects early, but other operations may continue.
+
+7. Forgetting to stop setInterval().
+- It keeps scheduling callbacks until cleared or the runtime ends.
+
+8. Thinking every callback is asynchronous.
+- A callback is simply a function passed to another function.</pre></div>
+    </section>
+    
+    <section id="sec-18" class="card">
+        <h2>18. QUICK REVISION</h2>
+        <div class="note-box"><pre>1. Synchronous code executes in order; each statement waits for the previous one.
+2. Asynchronous work lets other JavaScript continue while an operation is pending.
+3. The call stack tracks currently executing function calls (LIFO).
+4. Browser Web APIs/runtime APIs handle timers, DOM events, and network operations.
+5. The event loop coordinates the call stack and queued work.
+6. Promise callbacks (.then/.catch/.finally) are microtasks.
+7. setTimeout() runs a callback once; setInterval() schedules it repeatedly.
+8. A callback is a function passed to another function.
+9. Callback Hell is deeply nested callback code.
+10. A Promise can be pending, fulfilled, or rejected.
+11. then() handles fulfillment; catch() handles rejection; finally() runs after settlement.
+12. async functions always return Promises; await waits inside the async function.
+13. Promise.all() waits for all to fulfill and rejects if one rejects.
+14. Promise.race() adopts the first input to settle.
+15. Promise.allSettled() reports the outcome of every input.</pre></div>
+    </section>
+    
+    <section id="sec-19" class="card">
+        <h2>19. PRACTICE QUESTIONS (TRY BEFORE CHECKING ANSWERS)</h2>
+        <div class="note-box"><pre>BASIC
+1. Explain synchronous and asynchronous JavaScript with a real-life example.
+2. What is the call stack? Explain LIFO.
+3. What are Web APIs? Give three examples.
+4. What is the role of the event loop?
+5. Differentiate setTimeout() and setInterval().
+6. What is a callback function?
+7. What are the three states of a Promise?
+
+OUTPUT-BASED
+8. Predict the output:
+
+   console.log(&quot;A&quot;);
+   setTimeout(() =&gt; console.log(&quot;B&quot;), 0);
+   console.log(&quot;C&quot;);
+
+9. Predict the output:
+
+   console.log(&quot;Start&quot;);
+   Promise.resolve().then(() =&gt; console.log(&quot;Promise&quot;));
+   setTimeout(() =&gt; console.log(&quot;Timer&quot;), 0);
+   console.log(&quot;End&quot;);
+
+10. What is printed, and why?
+
+    async function test() {
+        console.log(&quot;Inside&quot;);
+        await Promise.resolve();
+        console.log(&quot;After await&quot;);
+    }
+
+    console.log(&quot;Before&quot;);
+    test();
+    console.log(&quot;After&quot;);
+
+INTERMEDIATE
+11. Create a Promise that resolves with &quot;Login successful&quot; after 2 seconds.
+12. Create a Promise that rejects when a number is less than 0.
+13. Use Promise chaining to add 10, multiply by 2, and subtract 5 from a value.
+14. Rewrite a Promise chain using async/await and try/catch.
+15. Run three independent Promises with Promise.all().
+16. Use Promise.race() to find which of two timers settles first.
+17. Use Promise.allSettled() and display each task&#x27;s status.
+
+ADVANCED / INTERVIEW
+18. Explain the difference between the task queue and microtask queue.
+19. Why does a Promise .then() callback usually run before a setTimeout(..., 0) callback?
+20. Does Promise.race() cancel the losing Promises?
+21. Compare Promise.all(), Promise.race(), Promise.allSettled(), and Promise.any().
+22. Does await block the main JavaScript thread?
+23. What happens if an async function throws an error?
+24. Explain callback hell and how Promises help avoid it.</pre></div>
+<div class="code-wrapper"><div class="code-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre class="code-block"><code>// -----------------------------------------------------------------------------
+// END OF ASYNCHRONOUS JAVASCRIPT NOTES
+// -----------------------------------------------------------------------------</code></pre></div>
+    </section>
+    
+    </main>
+
+    <script>
+        function copyCode(btn) {
+            const code = btn.closest('.code-wrapper').querySelector('code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const orig = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = orig, 1500);
+            });
+        }
+    </script>
+</body>
+</html>

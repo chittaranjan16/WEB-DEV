@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback Hell? </title>
+</head>
+<body>
+    <p><b>
+
+    What is Callback Hell?                                                                                                                     </b><br><br>
+
+    Callback Hell occurs when multiple callbacks are nested inside one another, making code difficult to read, understand, debug, and maintain. <br><br>
+    
+    It is also called the {Pyramid of Doom} because of its structure.                                                                             <br><br>
+
+    Think about an online shopping process:                                                                                                     <br>
+    1. Login.<br>
+    2. Select product.<br>
+    3. Make payment.<br>
+    4. Confirm order.<br>
+    5. Deliver order.<br>
+    Suppose every operation depends on the previous operation. Using deeply nested callbacks can become messy.<br><br>
+
+
+
+    9.3 How can we avoid Callback Hell?<br>
+    We can use:
+    - Named functions to reduce nesting.
+    - Promises.
+    - Promise chaining.
+    - async/await.<br><br>
+
+
+    9.2 Problems with Callback Hell<br>
+        1. Difficult to read.
+        2. Difficult to debug.
+        3. Difficult to maintain.
+        4. Code becomes deeply nested.
+        5. Error handling becomes complicated.
+
+
+
+
+    </p>
+    
+
+    <script>
+        function task1(callback) {
+            setTimeout(() => {
+                console.log("Task One completed");
+                callback();
+            },2000);
+        }
+
+        function task2(callback) {
+            setTimeout(() => {
+                console.log("Task Two completed");
+                callback();
+            },2000);
+        }
+
+        function task3(callback) {
+            setTimeout(() => {
+                console.log("Task three completed");
+                callback();
+            },2000);
+        }
+
+
+        function task4(callback) {
+            setTimeout(() => {
+                console.log("Task four completed");
+                callback();
+            },2000);
+        }
+
+        task1(function () {
+            task2(function () {
+                task3(function () {
+                    task4(function () {
+                        console.log("all tasks completed");
+                    });
+                });
+            });
+        });
+               
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .div{
+            background-color: aqua;
+
+            width: 300px;
+            min-height:300px ;
+        }
+    </style>
+</head>
+<body>
+    
+    <button class="btn">click</button>
+    <div class="div"></div>
+
+    <script>
+        let btn = document.querySelector(".btn"); 
+
+        let count=0;
+
+
+        function createHello() {
+            count++;
+            
+            let h1 = document.createElement("h1");
+            h1.textContent = `hello  ${count}`; 
+
+            return h1;
+        }
+
+        btn.addEventListener('click', function() {
+            document.querySelector(".div").append(createHello());
+        });
+    </script>
+</body>
+</html>

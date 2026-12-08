@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+//         Intermediate
+        let str1 = "javaaaa ";
+
+        function charFreqCount(str) {
+        let visited = "";
+
+        for (let i = 0; i < str.length; i++) {
+            const ch = str.charAt(i);
+
+            if (visited.includes(ch)) continue;
+            visited += ch;
+
+            let count = 0;
+            for (let j = 0; j < str.length; j++) {
+            if (str.charAt(j) === ch) {
+                count++;
+            }
+            }
+
+            console.log(`${ch} : ${count}`);
+        }
+        }
+
+        charFreqCount(str1);
+// [ ] 2. Remove duplicate characters
+// [ ] 3. Find the longest word
+// [ ] 4. Capitalize every word
+// [ ] 5. Count words in a sentence
+
+
+
+    </script>
+    
+</body>
+</html>

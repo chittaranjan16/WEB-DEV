@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CALLBACK FUNCTION</title>
+
+  </head>
+  <body>
+    <p>
+        What is a callback function?                                      <br><br>
+        ---> A callback is a function passed as an argument to another function, which can then be called inside that function.<br><br>
+
+        In simple words:
+        Passing one function into another function is called using a callback.
+    </p>
+
+    <script>
+      function sum(a, b) {
+        console.log(a + b);
+      }
+
+
+
+    //   callback function
+      function calculator(a, b, callback) {
+        callback(a, b);
+      }
+
+
+      calculator(3 , 5 , sum);
+
+    </script>
+  </body>
+</html>
