@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARRAY METHODS</title>
+</head>
+<body>
+
+   
+
+    <script>
+         // map iterator
+
+         let arr = [10,20,30,40,50];
+
+         let res = arr.map(n => n*n);
+
+         console.log(res)
+
+
+
+         // filter iterator
+
+         let res1 = arr.filter(n => n>30);
+        
+         console.log(res1);
+
+
+         // both map and filter returns new array
+
+
+
+         // reduce iterator
+
+        //  let res2 = arr.reduce((a,b) => a+b,0);
+
+        let res2 = arr.reduce(sum , 0);
+
+         function sum(a , b){
+           return a + b;
+         }
+         console.log(res2);
+
+         let res3 = arr.reduce(mul , 1);
+
+         function mul(a , b){
+           return a * b;
+         }
+         console.log(res3);
+
+         // arguments function , 0 --->  that 0 is a initial value it can be change 
+
+
+
+         // loop or ilterator
+
+         // forEach 
+         arr.forEach(x => console.log(x));
+
+
+
+         //for..of
+         for (const ele of arr) {
+            console.log(ele/10);
+         }
+
+
+
+         //slice 
+         let res4 = arr.slice(1,3);
+         console.log(res4);
+
+
+
+        
+         //splice
+
+        // **** it modififys original array
+        // add or replace workes same 
+
+         console.log(arr);
+         console.log("----------------------------------------------------------------")
+
+         arr.splice(2,1);                    // to remove 1 ele from index 2
+         console.log(arr);
+
+         arr.splice(2,0,35);                    // to add same 1 ele at index 2
+         console.log(arr);
+
+         arr.splice(2,1,39);                    // to replace  1 ele from index 2
+         console.log(arr);
+
+
+         arr.splice(5,0,60,70,80,90);                    // to add or remove  multiple 4 ele from index 5
+         console.log(arr)
+
+         
+
+
+
+        
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+    
+    
+</body>
+</html>

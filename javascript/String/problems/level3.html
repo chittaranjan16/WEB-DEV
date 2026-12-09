@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+    
+    s
+// [ ] 2. Find first non-repeating character
+// [ ] 3. Find first repeating character
+
+
+
+    //5. Check whether two strings are rotations
+    function areRotations(s1, s2) {
+        let n = s1.length;
+
+        // generate and check all possible rotations of s1
+        for (let i = 0; i < n; i++) {
+            
+            // if current rotation is equal to s2 return true
+            if (s1 === s2) {
+                return true;
+            }
+
+            // Right rotate s1
+            let last = s1[s1.length - 1];
+            s1 = last + s1.slice(0, s1.length - 1);
+        }
+        return false;
+    }
+
+    // Driver Code
+    let s1 = "bcdef";
+    let s2 = "cdefb";
+
+    console.log(areRotations(s1, s2) ? "true" : "false");
+
+    //-------------------------------------------------------------------------another option  simple logic
+    let str1 = "ABCD"; 
+    let str2 = "CDAB";
+
+    function isRotation(str1, str2){
+
+        if(str1.length !== str2.length){
+            return false;
+        }
+        let temp = str1 + str1;
+
+        if(temp.includes(str2)){
+            return true;
+        }
+        return false;
+    }
+    console.log(isRotation(str1, str2));
+    </script>
+    
+</body>
+</html>

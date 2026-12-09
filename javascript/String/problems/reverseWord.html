@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //4. Reverse each word in a sentence
+
+        let str = "i love working with javascript";
+        let result = "";
+
+        let words = str.split(" ");
+
+        for(let i = 0; i < words.length; i++){
+            let word = words[i];
+
+            function reverseString(str) {
+                return [...str].reverse().join('');
+            }
+
+            result += reverseString(word) + " ";
+        }
+
+        console.log(result.trim());
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //1. Check whether two strings are anagrams
+        
+        let str1 = "listen";
+        let str2 = "silent";
+
+        function isAnagram(s1, s2) {
+        if (s1.length !== s2.length) {
+            return false;
+        }
+
+        const ns1 = Array.from(s1).sort().join("");
+        const ns2 = Array.from(s2).sort().join("");
+
+        return ns1 === ns2;
+        }
+
+        console.log(isAnagram(str1, str2));
+    </script>
+    
+</body>
+</html>

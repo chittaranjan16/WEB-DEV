@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,16 +23,15 @@
         }
 
         .main{
-            /* background-color: aliceblue; */
-            background: linear-gradient(90deg, #2525259f, #1a1919);
+            background-color:rgba(17, 17, 17, 0.863);
             width: 500px;
-            padding: 10px;
+            padding: 50px;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            padding: 50px;
             border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.438);
         }
 
         .box{
@@ -47,11 +47,13 @@
         button{
             border-radius: 10px;
             border: 1px solid white;
+            cursor: pointer;
         }
 
         button:hover{
-            color: green;   
+            color: green;
         }
+
         .btn1,.btn2{
             width: 100%;
             margin: 5px;
@@ -67,30 +69,42 @@
         }
     </style>
 </head>
+
 <body>
+
     <div class="main">
+
         <h2>Counter Application</h2>
+
         <h1>0</h1>
+
         <div class="box">
             <button class="btn1">Increment +</button>
             <button class="btn2">- Decrement</button>
         </div>
+
         <button class="btn3">Reset</button>
+
     </div>
-    
 
     <script>
+
         let btn1 = document.querySelector(".btn1");
         let btn2 = document.querySelector(".btn2");
         let reset = document.querySelector(".btn3");
 
         let h1 = document.querySelector("h1");
 
-        let count = 0;
+        // Get previously saved count from browser
+        let count = Number(localStorage.getItem("count")) || 0;
 
         function updateCounter(){
 
+            // Update counter on webpage
             h1.textContent = count;
+
+            // Save updated count in browser
+            localStorage.setItem("count", count);
 
             if(count > 0){
                 h1.style.color = "green";
@@ -104,21 +118,33 @@
 
         }
 
+        // Increment
         btn1.addEventListener("click", function(){
+
             count++;
             updateCounter();
+
         });
 
+        // Decrement
         btn2.addEventListener("click", function(){
+
             count--;
             updateCounter();
+
         });
 
+        // Reset
         reset.addEventListener("click", function(){
+
             count = 0;
             updateCounter();
+
         });
 
+        updateCounter();
+
     </script>
+
 </body>
 </html>

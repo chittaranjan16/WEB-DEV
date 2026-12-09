@@ -9,33 +9,129 @@
     <script>
 
 //         Intermediate
-        let str1 = "javaaaa ";
+           
+    // 1. Find frequency of each character
+    let str1 = "javascipt";
 
-        function charFreqCount(str) {
+    function charFreqCount(str) {
         let visited = "";
 
-        for (let i = 0; i < str.length; i++) {
-            const ch = str.charAt(i);
+        for(let i = 0; i < str.length; i++) {
 
-            if (visited.includes(ch)) continue;
-            visited += ch;
+            let count = 1;
 
-            let count = 0;
-            for (let j = 0; j < str.length; j++) {
-            if (str.charAt(j) === ch) {
+            if(visited.includes(str.charAt(i))) {
+                continue;
+            }
+
+            for(let j = i + 1; j < str.length; j++) {
+                if(str.charAt(i) === str.charAt(j)) {
+                    count++;
+                }
+            }
+
+            visited += str.charAt(i);
+            console.log(`${str.charAt(i)} : ${count}`);
+        }
+    }
+    charFreqCount(str1);
+
+
+
+        
+    //2. Remove duplicate characters
+    let str2 = "programming";
+    let result = "";
+
+    function removeDups(str){
+        
+        let obj={};
+
+        for(let i = 0 ; i < str.length ; i++){
+
+            let ch = str.charAt(i);
+
+            if(!obj[ch]){
+                result+=ch;
+                obj[ch]=true;
+            }
+        }
+        return console.log(result)
+    }
+
+    removeDups(str2);
+
+
+    //3. Find the longest word
+    let str3 = "I Love Working On Javascipt";
+
+    function longestWord(str){
+
+        let strArray = str.split(" ");
+        let max = "";
+
+        for(let i = 0 ; i < strArray.length ; i++){
+            if(max.length < strArray[i].length){
+                max = strArray[i];
+            }
+        }
+        return console.log(`longest word is : ${max}`)
+    }
+    longestWord(str3);
+
+
+    // 4. Capitalize every word
+    let str4 = "i love working on javascipt";
+
+    function capitalize(str) {
+    const words = str.split(" ");
+    let res = "";
+
+    for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        if (word.length === 0) continue; // Guards against extra spaces
+
+        const capitalizedWord = word.charAt(0).toUpperCase() + word.slice(1);
+        res +=`${capitalizedWord} `;
+    }
+
+    return res;
+    }
+    console.log(capitalize(str4)); // "I Love Working On Javascipt"
+
+
+
+    //5.Count words in a sentence
+    let str5 = "i love working on     javascipt";
+    
+    function wordCount(str){
+        let words = str.split(" ");
+
+        let count=0;
+        for(let word of words){
+            if(word.trim() !==""){
                 count++;
             }
-            }
-
-            console.log(`${ch} : ${count}`);
         }
-        }
+        return count;
+    }
+    console.log(wordCount(str5));
 
-        charFreqCount(str1);
-// [ ] 2. Remove duplicate characters
-// [ ] 3. Find the longest word
-// [ ] 4. Capitalize every word
-// [ ] 5. Count words in a sentence
+
+
+
+    // longest word using sort
+    let str6 = "I love learning b JavaScript a programming";
+    
+    function longestSort(str){
+        str= str.toLowerCase();
+        let word=str.split(" ");
+
+        word.sort((a,b)=>b.length - a.length);
+
+        return console.log(word[0]);
+    }
+    longestSort(str6)
 
 
 

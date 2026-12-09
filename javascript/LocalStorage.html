@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web storage api</title>
+</head>
+<body>
+
+    <h1>web storage api</h1>
+
+    <script>
+
+        let data = 12;
+
+
+        // it is used to store data in local browser storage in the form of  [key: value] pairs
+
+        // and it stores the data in the from string  and also returns in STRING only
+
+        // to add or update 
+        localStorage.setItem("key", data);
+
+
+        //to delete or remove 
+        // localStorage.removeItem("key")
+
+
+        //to getback data from storage
+        let a = +localStorage.getItem("key");
+        console.log(a);
+
+    </script>
+    
+</body>
+</html>

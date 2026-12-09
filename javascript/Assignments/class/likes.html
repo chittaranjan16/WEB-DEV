@@ -217,30 +217,43 @@
 
     <script>
 
-        let btn1 = document.querySelector('.btn1');
-        let displayLikes = document.querySelector('.likecount');
+    let btn1 = document.querySelector('.btn1');
+    let displayLikes = document.querySelector('.likecount');
 
-        let btn2 = document.querySelector('.btn2');
-        let displayunLikes = document.querySelector('.unlikecount');
+    let btn2 = document.querySelector('.btn2');
+    let displayunLikes = document.querySelector('.unlikecount');
 
-        let totalcount = document.querySelector('.totalcount');
-
-        let countlike = 0;
-
-        btn1.onclick = function(){
-            countlike++;
-            displayLikes.textContent = countlike;
-            totalcount.textContent = countlike + countunlike;
-        }
+    let totalcount = document.querySelector('.totalcount');
 
 
-        let countunlike = 0;
+    // localstored values
+    let countlike = Number(localStorage.getItem("like")) || 0;
+    let countunlike = Number(localStorage.getItem("unlike")) || 0;
 
-        btn2.onclick = function(){
-            countunlike++;
-            displayunLikes.textContent = countunlike;
-            totalcount.textContent = countlike + countunlike;
-        }
+
+    displayLikes.textContent = countlike;
+    displayunLikes.textContent = countunlike;
+    totalcount.textContent = countlike + countunlike;
+
+
+    btn1.onclick = function(){
+
+        countlike++;
+        localStorage.setItem("like", countlike);
+
+        displayLikes.textContent = countlike;
+        totalcount.textContent = countlike + countunlike;
+    }
+
+
+    btn2.onclick = function(){
+
+        countunlike++;
+        localStorage.setItem("unlike", countunlike);
+
+        displayunLikes.textContent = countunlike;
+        totalcount.textContent = countlike + countunlike;
+    }
 
     </script>
 
