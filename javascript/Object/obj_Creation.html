@@ -41,7 +41,29 @@
         console.log(s1);
 
 
-        
+
+        // using Object.create()
+
+        let employee={
+            ename : "maxx",
+            pay : 5000
+        }
+
+        console.log(employee);
+
+        // it will take all property from employee  
+        // but that are present in the prototype 
+        let emp_Finance = Object.create(employee);
+
+        console.log(emp_Finance);
+        console.log(emp_Finance.ename);                           //o/p maxx
+        console.log(emp_Finance.pay);                           //o/p   5000
+        console.log(emp_Finance.loc="Amsterdam")
+
+
+
+
+
     </script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .darkMode{
+            background-color: rgb(24, 23, 23);
+        }
+
+    </style>
+</head>
+<body>
+    <button>MODE</button>
+
+    <script> 
+    let btn = document.querySelector("button");
+
+    let mode = localStorage.getItem("mode");
+
+    if (mode === "darkMode") {
+        document.body.classList.add("darkMode");
+    }
+
+
+    btn.addEventListener("click", function () {
+
+        document.body.classList.toggle("darkMode");
+
+        if (document.body.classList.contains("darkMode")) {
+            localStorage.setItem("mode", "darkMode");
+        } else {
+            localStorage.setItem("mode", "light");
+        }
+
+    });
+        </script>
+</body>
+</html>

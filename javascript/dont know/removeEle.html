@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>remove element</title>
+</head>
+<body>
+    <h1>hello js</h1>
+
+    <div class="del">delete me </div>
+    
+
+    <div class="del2">delete me also </div>
+
+    <button>delete</button>
+
+
+    <script>
+        let btn = document.querySelector("button")
+        let del = document.querySelector(".del")
+        let del2 = document.querySelector(".del2")
+        
+
+
+        btn.addEventListener("click",function(){
+
+            del.remove();
+
+            setTimeout(function () {
+                del2.remove();
+            }, 2000);
+        })
+    </script>
+    
+</body>
+</html>

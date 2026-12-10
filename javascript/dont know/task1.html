@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+      button{
+        background-color: aqua;
+      }
+    </style>
+</head>
+<body>
+    <button class="btn">ADD</button>
+
+<script>
+  const btn = document.querySelector(".btn");
+
+  let count = 0;
+
+  function createHeading() {
+    const h1New = document.createElement("h1");
+    count++;
+    h1New.textContent = `hello ${count}`;
+    
+    return h1New;
+  }
+
+
+
+  function createRemoveBtn(target) {
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "REMOVE";
+
+    removeBtn.addEventListener("click", () => {
+      target.remove();
+      removeBtn.remove();
+    });
+
+    return removeBtn;
+  }
+
+  btn.addEventListener("click", () => {
+    const heading = createHeading();
+    const removeButton = createRemoveBtn(heading);
+
+    document.body.append(heading, removeButton);
+  });
+</script>
+    </script>
+    
+</body>
+</html>
