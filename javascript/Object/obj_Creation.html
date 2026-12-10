@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBJECT CREATION</title>
+</head>
+<body>
+    <script>
+
+        //1. using Object Literals
+        
+        let Student ={
+            name :"John",
+            age :22,
+            gender :"male"
+        }
+
+        console.log(Student);
+
+
+
+        // 2 . using object constructor
+
+        let stud = new Object();
+        stud.name="Samuel";
+        stud.age=21;
+
+        console.log(stud);
+
+
+        // 3. using Constructor Function
+
+        function Student1(name , age , gender){
+            this.name=name;
+            this.age=age;
+            this.gender=gender;
+        }
+
+        let s1 = new Student1("alice",22,"female");
+        console.log(s1);
+
+
+        
+    </script>
+</body>
+</html>
