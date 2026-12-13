@@ -4,15 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CALLBACK FUNCTION</title>
-
   </head>
   <body>
     <p>
-        What is a callback function?                                      <br><br>
-        ---> A callback is a function passed as an argument to another function, which can then be called inside that function.<br><br>
+      What is a callback function? <br /><br />
+      ---> A callback is a function passed as an argument to another function,
+      which can then be called inside that function.<br /><br />
 
-        In simple words:
-        Passing one function into another function is called using a callback.
+      In simple words: Passing one function into another function is called
+      using a callback.
     </p>
 
     <script>
@@ -20,15 +20,80 @@
         console.log(a + b);
       }
 
-
-
-    //   callback function
+      //   callback function
       function calculator(a, b, callback) {
         callback(a, b);
       }
 
+      calculator(3, 5, sum);
 
-      calculator(3 , 5 , sum);
+
+
+
+
+      //example two
+      function welcome() {
+        console.log("welcome to javascript");
+      }
+
+      function executefunction(callback) {
+        //it own exection
+        callback();
+      }
+
+      executefunction(welcome);
+
+
+
+
+
+
+      //Task 3: Asynchronous callback
+      function downloadFile(callback) {
+        console.log("Downloading started");
+
+        setTimeout(function () {
+          console.log("Download completed");
+          callback();
+        }, 4000);
+      }
+
+      function filesaved() {
+        console.log("File saved successfully");
+      }
+
+      downloadFile(filesaved);
+
+
+
+
+
+
+
+      //Task 4: Callback with an object (important)
+      function getStudent(callback) {
+        let student = {
+          name: "Rahul",
+          age: 22,
+          course: "JavaScript",
+        };
+
+        callback(student);
+  
+      }
+
+
+      function displayFunction(student){
+        
+        console.log(`name : ${student.name}`)
+        console.log(`age : ${student.age}`)
+        console.log(`course : ${student.course}`)
+       
+      }
+
+      getStudent(displayFunction);
+
+
 
     </script>
   </body>

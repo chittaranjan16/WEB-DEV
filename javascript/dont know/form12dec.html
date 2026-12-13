@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task List</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #f1f5f9;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            min-width: 440px;
+            background-color: rgb(65, 65, 65);
+            padding: 1.75rem;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            min-height: 100px;
+        }
+
+        input {
+            width: 200px;
+            height: 50px;
+            padding: 0 12px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        input[type="submit"] {
+            width: auto;
+            padding: 0 20px;
+            cursor: pointer;
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+
+        ul {
+            list-style: none;
+            margin-top: 1.25rem;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgb(80, 80, 80);
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .remove-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .remove-btn:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <form id="taskForm">
+            <input type="text" placeholder="Enter task" class="us-input">
+            <input type="submit" value="Add">
+        </form>
+
+        <ul id="itemList"></ul>
+    </div>
+
+    <script>
+        const form = document.querySelector("#taskForm");
+        const text = document.querySelector(".us-input");
+        const itemList = document.querySelector("#itemList");
+
+        const tasks = [];
+
+        function add() {
+            itemList.innerHTML = "";
+            
+            tasks.forEach((task, index) => {
+                const li = document.createElement("li");
+                li.textContent = task;                
+
+                const removeBtn = document.createElement("button");
+                removeBtn.textContent = "Remove";
+                removeBtn.className = "remove-btn";
+                removeBtn.addEventListener("click", function () {
+                    tasks.splice(index, 1);
+                    add();
+                });
+
+                li.append(removeBtn);
+                itemList.append(li);
+            });
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const value = text.value;
+            tasks.push(value);
+            add();
+            text.value = "";
+        });
+    </script>
+</body>
+</html>

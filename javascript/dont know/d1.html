@@ -1,0 +1,1188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>APEX — The Art of Speed</title>
+
+    <meta name="description" content="Explore the world of Formula racing with APEX. Drivers, teams, championship standings and racing stories.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+/* =====================================
+   01. GLOBAL RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: #090909;
+    color: #F2F2F2;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =====================================
+   02. DESIGN VARIABLES
+===================================== */
+
+:root {
+    --bg: #090909;
+    --surface: #141414;
+    --surface-light: #1C1C1C;
+
+    --white: #F2F2F2;
+    --muted: #929292;
+    --red: #D71920;
+
+    --border: #292929;
+
+    --heading-font: 'Space Grotesk', sans-serif;
+    --body-font: 'Inter', sans-serif;
+
+    --container: 1320px;
+
+    --section-space: 120px;
+}
+
+
+/* =====================================
+   03. REUSABLE ELEMENTS
+===================================== */
+
+.section {
+    width: min(var(--container), 90%);
+    margin: 0 auto;
+    padding: var(--section-space) 0;
+}
+
+.small-label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+.section-kicker {
+    display: block;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 600;
+    letter-spacing: -2px;
+}
+
+.section-heading h2 span,
+.season-strip h2 span {
+    color: var(--muted);
+}
+
+.text-link {
+    font-size: 12px;
+    color: var(--muted);
+    transition: color 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--red);
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    padding: 16px 22px;
+    background: var(--red);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.primary-btn:hover {
+    background: #A90F16;
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   04. NAVIGATION
+===================================== */
+
+.navbar {
+    width: 100%;
+    height: 82px;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.logo {
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-links a {
+    color: #D0D0D0;
+    font-size: 11px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--red);
+}
+
+.nav-cta {
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid #555;
+    padding: 12px 17px;
+    transition: 0.3s ease;
+}
+
+.nav-cta:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.nav-cta span {
+    margin-left: 12px;
+}
+
+
+/* =====================================
+   05. HERO SECTION
+===================================== */
+
+.hero {
+    min-height: 760px;
+    height: 100vh;
+    max-height: 950px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 9%;
+
+    background-image: url('../assets/images/hero-racing.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.88) 0%,
+            rgba(0,0,0,0.56) 42%,
+            rgba(0,0,0,0.08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,0.65),
+            transparent 45%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    padding-top: 70px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #D0D0D0;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-bottom: 28px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+.hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(65px, 9vw, 125px);
+    line-height: 0.92;
+    letter-spacing: -7px;
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero-description {
+    color: #C0C0C0;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 390px;
+    margin: 30px 0;
+}
+
+.hero-bottom {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    bottom: 38px;
+
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+
+    z-index: 2;
+}
+
+.hero-bottom h3 {
+    font-family: var(--heading-font);
+    font-size: 17px;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+.hero-scroll,
+.hero-index {
+    color: #B0B0B0;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.hero-scroll span {
+    color: var(--red);
+    margin-left: 10px;
+}
+
+.hero-index span {
+    color: var(--red);
+    padding: 0 5px;
+}
+
+
+/* =====================================
+   06. SEASON INTRO
+===================================== */
+
+.season-strip {
+    padding: 65px 9%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.season-strip h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(20px, 3vw, 34px);
+    margin-top: 14px;
+    letter-spacing: -1px;
+}
+
+.season-strip p {
+    max-width: 330px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* =====================================
+   07. CHAMPIONSHIP
+===================================== */
+
+.standings {
+    width: 100%;
+    border-top: 1px solid var(--border);
+}
+
+.standings-header,
+.standing-row {
+    display: grid;
+    grid-template-columns: 0.7fr 2fr 1.5fr 0.5fr;
+    align-items: center;
+    padding: 22px 18px;
+}
+
+.standings-header {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.standing-row {
+    min-height: 80px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s ease;
+}
+
+.standing-row:hover {
+    background: var(--surface);
+}
+
+.position {
+    color: var(--red);
+    font-family: var(--heading-font);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.standing-driver {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 14px;
+}
+
+.driver-number {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.team-name {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.points {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    text-align: right;
+}
+
+.data-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   08. DRIVER SECTION
+===================================== */
+
+.driver-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.driver-card {
+    min-width: 0;
+    cursor: pointer;
+}
+
+.driver-image {
+    height: 410px;
+    position: relative;
+    overflow: hidden;
+
+    background-color: var(--surface-light);
+    background-size: cover;
+    background-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+.driver-card:hover .driver-image {
+    transform: translateY(-5px);
+}
+
+.driver-image-one {
+    background-image:
+        linear-gradient(0deg, rgba(0,0,0,0.2), transparent),
+        url('../assets/images/driver-1.jpg');
+}
+
+.driver-image-two {
+    background-image:
+        linear-gradient(0deg, rgba(0,0,0,0.2), transparent),
+        url('../assets/images/driver-2.jpg');
+}
+
+.driver-image-three {
+    background-image:
+        linear-gradient(0deg, rgba(0,0,0,0.2), transparent),
+        url('../assets/images/driver-3.jpg');
+}
+
+.driver-card-number {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: 700;
+
+    color: white;
+    text-shadow: 0 2px 10px #000;
+}
+
+.driver-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.driver-info h3 {
+    font-family: var(--heading-font);
+    font-size: 19px;
+    margin-top: 7px;
+}
+
+.card-arrow {
+    color: var(--red);
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.driver-card:hover .card-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+/* =====================================
+   09. FEATURED RACE
+===================================== */
+
+.featured-race {
+    min-height: 540px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background: var(--surface);
+}
+
+.race-image {
+    position: absolute;
+    inset: 0 0 0 38%;
+
+    background:
+        linear-gradient(90deg, var(--surface), transparent 65%),
+        url('../assets/images/race-track.jpg');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.race-content {
+    position: relative;
+    z-index: 2;
+    padding: 90px 9%;
+    max-width: 750px;
+}
+
+.race-content h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(45px, 6vw, 76px);
+    line-height: 1;
+    letter-spacing: -4px;
+    margin-bottom: 22px;
+}
+
+.race-content h2 span {
+    color: var(--red);
+}
+
+.race-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+    max-width: 340px;
+}
+
+
+/* =====================================
+   10. NEWS SECTION
+===================================== */
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+}
+
+.news-card {
+    min-width: 0;
+}
+
+.news-image {
+    height: 270px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--surface-light);
+    transition: filter 0.3s ease;
+}
+
+.news-card:hover .news-image {
+    filter: brightness(0.8);
+}
+
+.news-image-one {
+    background-image: url('../assets/images/hero-racing.jpg');
+}
+
+.news-image-two {
+    background-image: url('../assets/images/race-track.jpg');
+}
+
+.news-info {
+    padding: 22px 0;
+}
+
+.news-info h3 {
+    font-family: var(--heading-font);
+    font-size: clamp(19px, 2.5vw, 28px);
+    line-height: 1.3;
+    margin: 12px 0 18px;
+}
+
+.news-info a {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   11. FOOTER
+===================================== */
+
+.footer {
+    padding: 70px 9% 25px;
+    background: #050505;
+    border-top: 1px solid var(--border);
+}
+
+.footer-main {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 65px;
+}
+
+.footer-logo {
+    font-size: 42px;
+}
+
+.footer-main p {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--muted);
+    font-size: 11px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--red);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom a:hover {
+    color: var(--red);
+}
+
+
+/* =====================================
+   12. TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .hero {
+        padding: 0 7%;
+    }
+
+    .hero-bottom {
+        left: 7%;
+        right: 7%;
+    }
+
+    .driver-image {
+        height: 330px;
+    }
+
+    .season-strip {
+        padding: 55px 7%;
+    }
+
+    .section {
+        width: 90%;
+    }
+}
+
+
+/* =====================================
+   13. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    :root {
+        --section-space: 75px;
+    }
+
+    .navbar {
+        height: 70px;
+        padding: 0 6%;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        min-height: 700px;
+        height: 90svh;
+        padding: 0 7%;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: clamp(62px, 15vw, 90px);
+        letter-spacing: -4px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .hero-bottom {
+        left: 7%;
+        right: 7%;
+        bottom: 25px;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+    .season-strip {
+        flex-direction: column;
+        align-items: start;
+        padding: 45px 7%;
+        gap: 18px;
+    }
+
+    .season-strip h2 {
+        font-size: 24px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 35px;
+    }
+
+    .standings-header,
+    .standing-row {
+        grid-template-columns: 0.5fr 1.8fr 0.7fr;
+        padding: 18px 5px;
+    }
+
+    .standings-header span:nth-child(3),
+    .standing-row .team-name {
+        display: none;
+    }
+
+    .driver-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .driver-image {
+        height: 430px;
+    }
+
+    .featured-race {
+        min-height: 540px;
+    }
+
+    .race-image {
+        inset: 0;
+        opacity: 0.45;
+        background-image:
+            linear-gradient(90deg, rgba(0,0,0,0.9), rgba(0,0,0,0.2)),
+            url('../assets/images/race-track.jpg');
+    }
+
+    .race-content {
+        padding: 60px 7%;
+    }
+
+    .race-content h2 {
+        font-size: 52px;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .news-image {
+        height: 230px;
+    }
+
+    .footer {
+        padding: 55px 7% 22px;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        padding-bottom: 40px;
+    }
+
+    .footer-links {
+        gap: 18px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        line-height: 1.7;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#" class="logo">APEX<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#championship">Championship</a>
+            <a href="#drivers">Drivers</a>
+            <a href="#calendar">Calendar</a>
+            <a href="#stories">Stories</a>
+        </nav>
+
+        <a href="#championship" class="nav-cta">
+            Explore Season <span>↗</span>
+        </a>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    THE 2026 RACING SEASON
+                </div>
+
+                <h1>
+                    BEYOND<br>
+                    THE <span>LIMIT.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Where precision meets performance.
+                    Every corner tells a story. Every millisecond matters.
+                </p>
+
+                <a href="#championship" class="primary-btn">
+                    Explore Championship <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="hero-bottom">
+
+                <div>
+                    <span class="small-label">THE WORLD OF</span>
+                    <h3>FORMULA RACING</h3>
+                </div>
+
+                <div class="hero-scroll">
+                    SCROLL TO EXPLORE <span>↓</span>
+                </div>
+
+                <div class="hero-index">
+                    01 <span>/</span> 09
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEASON INTRO -->
+        <section class="season-strip">
+
+            <div>
+                <span class="small-label">THE PURSUIT OF PERFECTION</span>
+                <h2>ONE SEASON. <span>EVERYTHING TO FIGHT FOR.</span></h2>
+            </div>
+
+            <p>
+                Discover the drivers, teams and moments that define
+                the pinnacle of motorsport.
+            </p>
+
+        </section>
+
+
+        <!-- CHAMPIONSHIP -->
+        <section class="section" id="championship">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">01 / THE NUMBERS</span>
+                    <h2>THE <span>CHAMPIONSHIP.</span></h2>
+                </div>
+
+                <a href="#drivers" class="text-link">
+                    View all standings ↗
+                </a>
+            </div>
+
+            <div class="standings">
+
+                <div class="standings-header">
+                    <span>POSITION</span>
+                    <span>DRIVER</span>
+                    <span>TEAM</span>
+                    <span>POINTS</span>
+                </div>
+
+                <article class="standing-row">
+                    <span class="position">01</span>
+                    <div class="standing-driver">
+                        <span class="driver-number">01</span>
+                        <strong>Driver One</strong>
+                    </div>
+                    <span class="team-name">TEAM A</span>
+                    <strong class="points">320</strong>
+                </article>
+
+                <article class="standing-row">
+                    <span class="position">02</span>
+                    <div class="standing-driver">
+                        <span class="driver-number">16</span>
+                        <strong>Driver Two</strong>
+                    </div>
+                    <span class="team-name">TEAM B</span>
+                    <strong class="points">285</strong>
+                </article>
+
+                <article class="standing-row">
+                    <span class="position">03</span>
+                    <div class="standing-driver">
+                        <span class="driver-number">04</span>
+                        <strong>Driver Three</strong>
+                    </div>
+                    <span class="team-name">TEAM C</span>
+                    <strong class="points">260</strong>
+                </article>
+
+            </div>
+
+            <p class="data-note">
+                * Illustrative sample data — replace with verified championship data.
+            </p>
+
+        </section>
+
+
+        <!-- DRIVERS -->
+        <section class="section" id="drivers">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">02 / BEHIND THE VISOR</span>
+                    <h2>THE <span>DRIVERS.</span></h2>
+                </div>
+
+                <a href="#calendar" class="text-link">
+                    Discover more ↗
+                </a>
+            </div>
+
+            <div class="driver-grid">
+
+                <article class="driver-card">
+                    <div class="driver-image driver-image-one">
+                        <span class="driver-card-number">01</span>
+                    </div>
+                    <div class="driver-info">
+                        <div>
+                            <span class="small-label">TEAM A</span>
+                            <h3>Driver One</h3>
+                        </div>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </article>
+
+                <article class="driver-card">
+                    <div class="driver-image driver-image-two">
+                        <span class="driver-card-number">16</span>
+                    </div>
+                    <div class="driver-info">
+                        <div>
+                            <span class="small-label">TEAM B</span>
+                            <h3>Driver Two</h3>
+                        </div>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </article>
+
+                <article class="driver-card">
+                    <div class="driver-image driver-image-three">
+                        <span class="driver-card-number">04</span>
+                    </div>
+                    <div class="driver-info">
+                        <div>
+                            <span class="small-label">TEAM C</span>
+                            <h3>Driver Three</h3>
+                        </div>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED RACE -->
+        <section class="featured-race" id="calendar">
+
+            <div class="race-image"></div>
+
+            <div class="race-content">
+                <span class="section-kicker">03 / THE NEXT CHAPTER</span>
+
+                <h2>THE WORLD<br>IS OUR <span>TRACK.</span></h2>
+
+                <p>
+                    Every circuit brings a new challenge.
+                    Every race creates a new story.
+                </p>
+
+                <a href="#stories" class="primary-btn">
+                    Explore Race Calendar ↗
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- LATEST STORIES -->
+        <section class="section" id="stories">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">04 / IN THE PADDOCK</span>
+                    <h2>THE LATEST <span>STORIES.</span></h2>
+                </div>
+
+                <a href="#footer" class="text-link">
+                    All stories ↗
+                </a>
+            </div>
+
+            <div class="news-grid">
+
+                <article class="news-card news-featured">
+                    <div class="news-image news-image-one"></div>
+                    <div class="news-info">
+                        <span class="small-label">RACE REPORT / 5 MIN READ</span>
+                        <h3>The pursuit of perfection never stops.</h3>
+                        <a href="#footer">Read story ↗</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image news-image-two"></div>
+                    <div class="news-info">
+                        <span class="small-label">TECHNOLOGY / 4 MIN READ</span>
+                        <h3>Engineering the future of speed.</h3>
+                        <a href="#footer">Read story ↗</a>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer" id="footer">
+
+        <div class="footer-main">
+            <div>
+                <a href="#" class="logo footer-logo">APEX<span>.</span></a>
+                <p>THE ART OF SPEED. THE SCIENCE OF PRECISION.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#championship">Championship</a>
+                <a href="#drivers">Drivers</a>
+                <a href="#calendar">Calendar</a>
+                <a href="#stories">Stories</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 APEX. INDEPENDENT MOTORSPORT PROJECT.</span>
+            <a href="#home">BACK TO TOP ↑</a>
+        </div>
+
+    </footer>
+
+</body>
+</html>

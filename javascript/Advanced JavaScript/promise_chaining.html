@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promise Chaining</title>
+  </head>
+  <body>
+    <p>
+      <b>What is Promise Chaining?</b><br /><br />
+
+      Promise chaining is a technique where multiple <code>.then()</code> methods
+      are linked together in sequence so each step runs after the previous
+      Promise resolves.<br /><br />
+
+      Whatever value a <code>.then()</code> handler returns becomes the input
+      value passed to the next <code>.then()</code> in the chain. If nothing is
+      returned, the next <code>.then()</code> receives <code>undefined</code>.<br /><br />
+
+      Think about processing a student score or an order step by step:<br />
+      1. Start with initial data or score.<br />
+      2. Transform or update the value in the first <code>.then()</code>.<br />
+      3. Return the updated value to the next <code>.then()</code>.<br />
+      4. Continue until the final result is logged or handled.<br />
+      5. Catch any error in one place using <code>.catch()</code>.<br /><br />
+
+      <b>Why use Promise Chaining instead of nested callbacks?</b><br />
+      - Flattens deeply nested code into a clean top-to-bottom flow.<br />
+      - Makes step-by-step data transformation easy to follow.<br />
+      - Centralizes error handling with <code>.catch()</code>.<br />
+      - Bridges cleanly into <code>async/await</code>.<br /><br />
+
+      <b>Common Mistakes in Promise Chaining</b><br />
+      1. Forgetting <code>return</code> inside a <code>.then()</code> block.<br />
+      2. Assuming the next <code>.then()</code> still gets the original object instead of the returned value.<br />
+      3. Accessing a property (like <code>result.marks</code>) on a primitive value (like a number or <code>NaN</code>).<br />
+      4. Leaving out <code>.catch()</code> when a Promise might reject.<br />
+      5. Mixing up variable names across steps and losing track of what each step holds.
+    </p>
+
+
+
+    <script>
+
+      // Example 1: Chaining arithmetic operations on a number
+      let calculatePromise = new Promise((resolve, reject) => {
+        resolve(10);
+      });
+
+      calculatePromise
+        .then((result) => {
+          console.log(result); // 10
+          return result * 2;
+        })
+        .then((result) => {
+          console.log(result); // 20
+          return result + 10;
+        })
+        .then((result) => {
+          const updated = result - 10;
+          console.log(updated); // 20
+          return updated;
+        })
+        .catch((error) => {
+          console.error("Error in calculatePromise:", error);
+        });
+
+
+
+
+
+      // Example 2: Passing an object first, then passing a primitive number forward
+      let studentinfo = new Promise((resolve, reject) => {
+        let student = {
+          name: "Rahul",
+          marks: 80
+        };
+        resolve(student);
+      });
+
+
+      studentinfo
+        .then((result) => {
+          console.log(result.name);                   // Rahul
+          return result.marks;                       // passes 80 to the next .then()
+        })
+        .then((marks) => {
+          return marks + 10;                          // passes 90 to the next .then()
+        })
+        .then((updatedMarks) => {
+          console.log(updatedMarks); // 90
+        })
+        .catch((error) => {
+          console.error("Error in studentinfo:", error);
+        });
+
+
+
+
+
+    
+        // Task 4 · Challenge
+
+        let loginPromise = new Promise((resolve,reject)=>{
+            resolve("admin")
+        })
+
+        loginPromise.then((user)=>{
+            if(user === "admin"){
+                return "Login successful";
+            }
+            throw new Error("ADMIN ONLY ACCESS AVAILABLE");
+        })
+        .then((msg)=>{
+            console.log(msg)
+        })
+        .catch((error)=>{
+            console.error(error.message);
+        })
+    </script>
+  </body>
+</html>

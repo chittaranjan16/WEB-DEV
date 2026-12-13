@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Size Adjusting</title>
+    <style>
+      #header-container {
+        margin-top: 100px;
+        margin-left: 500px;
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border: 2px solid black;
+      }
+      #header {
+        position: inherit;
+        margin-top: 10px;
+        padding: 20px;
+        border: 2px solid black;
+        border-radius: 10px;
+      }
+      #small {
+        position: inherit;
+        margin-left: 30px;
+        margin-top: 210px;
+        height: 100px;
+        width: 200px;
+        border-radius: 5px;
+        background-color: green;
+      }
+      #medium {
+        position: inherit;
+        margin-top: 210px;
+        margin-left: 270px;
+        height: 100px;
+        width: 200px;
+        border-radius: 5px;
+        background-color: yellow;
+      }
+      #large {
+        position: inherit;
+        margin-top: 350px;
+        margin-left: 30px;
+        height: 100px;
+        width: 200px;
+        border-radius: 5px;
+        background-color: red;
+      }
+      #reset {
+        position: inherit;
+        margin-top: 350px;
+        margin-left: 270px;
+        height: 100px;
+        width: 200px;
+        border-radius: 5px;
+        background-color: grey;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header-container">
+      <h1 id="header">Header Element</h1>
+      <button id="small">Small</button>
+      <button id="medium">Medium</button>
+      <button id="large">Large</button>
+      <button id="reset">Reset</button>
+    </div>
+    <script>
+      let fSize = localStorage.getItem("fontSize");
+      let header = document.getElementById("header");
+      let smallBtn = document.getElementById("small");
+      let mediumBtn = document.getElementById("medium");
+      let largeBtn = document.getElementById("large");
+      let resetBtn = document.getElementById("reset");
+
+      if (fSize === "small") {
+        header.style.fontSize = "20px";
+        header.style.backgroundColor = "red";
+        header.style.marginLeft = "150px";
+        header.style.color = "yellow";
+      } else if (fSize === "medium") {
+        header.style.fontSize = "40px";
+        header.style.backgroundColor = "blue";
+        header.style.marginLeft = "95px";
+        header.style.color = "white";
+      } else if (fSize === "large") {
+        header.style.fontSize = "50px";
+        header.style.backgroundColor = "orange";
+        header.style.marginLeft = "55px";
+        header.style.color = "black";
+      } else {
+        header.style.fontSize = "30px";
+        header.style.backgroundColor = "aqua";
+        header.style.marginLeft = "130px";
+        header.style.color = "green";
+      }
+
+      smallBtn.addEventListener("click", function () {
+        fSize = "small";
+        localStorage.setItem("fontSize", fSize);
+        header.style.fontSize = "20px";
+        header.style.marginLeft = "150px";
+        header.style.backgroundColor = "red";
+        header.style.color = "yellow";
+      });
+      mediumBtn.addEventListener("click", function () {
+        fSize = "medium";
+        localStorage.setItem("fontSize", fSize);
+        header.style.fontSize = "40px";
+        header.style.marginLeft = "95px";
+        header.style.backgroundColor = "blue";
+        header.style.color = "white";
+      });
+      largeBtn.addEventListener("click", function () {
+        fSize = "large";
+        localStorage.setItem("fontSize", fSize);
+        header.style.marginLeft = "55px";
+        header.style.fontSize = "50px";
+        header.style.backgroundColor = "orange";
+        header.style.color = "black";
+      });
+      resetBtn.addEventListener("click", function () {
+        fSize = "reset";
+        localStorage.setItem("fontSize", fSize);
+        header.style.fontSize = "30px";
+        header.style.marginLeft = "130px";
+        header.style.backgroundColor = "aqua";
+        header.style.color = "green";
+      });
+      
+    </script>
+  </body>
+</html>
