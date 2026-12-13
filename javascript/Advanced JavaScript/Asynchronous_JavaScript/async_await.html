@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        // ex 1
+        function getName(name) {
+            return name; 
+        }
+
+        async function display() {
+
+            let result = await getName("RAHUL");
+            console.log(result)
+            
+        }
+        display();
+
+
+        //example 2
+
+        function welcome(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    resolve("Welcome to JavaScript")
+                },3000)
+            })
+        }
+
+        async function display2() {
+
+            let res = await welcome();
+            console.log(res);
+            
+        }
+        display2();
+
+
+
+
+        //example 3
+        function getUser(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    resolve("User received")
+                },6000)
+            })
+        }
+
+        function getProducts(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    resolve("Products received")
+                },2000)
+            })
+        }
+
+        function getOrders(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    resolve("Orders received")
+                },2000)
+            })
+        }
+        
+
+        async function main() {
+            
+            let user =await getUser();
+            console.log(user);
+
+            let product =await getProducts();
+            console.log(product);
+
+            let order =await getOrders();
+            console.log(order);
+        }
+        main();
+
+    </script>
+</body>
+</html>
