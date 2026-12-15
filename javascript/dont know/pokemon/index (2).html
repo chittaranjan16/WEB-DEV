@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover random Pokémon with their types, stats, abilities and official artwork, powered by PokéAPI.">
+  <meta name="theme-color" content="#0f1218">
+  <title>Pokémon Explorer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Pokémon Explorer</h1>
+        <p class="tagline">Pull a random Pokémon, or look one up by name or number.</p>
+      </div>
+
+      <form id="searchForm" class="search" role="search" autocomplete="off">
+        <label class="sr-only" for="searchInput">Search by name or number</label>
+        <input id="searchInput" type="search" placeholder="Name or number, e.g. gengar or 94"
+               spellcheck="false" autocapitalize="none" enterkeyhint="search">
+        <button type="submit" class="btn btn--ghost">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <article id="card" class="card" data-state="loading" data-type="normal" aria-busy="true" aria-labelledby="pokemonName">
+        <div class="card__progress" aria-hidden="true"></div>
+
+        <section class="art" aria-label="Artwork">
+          <span id="pokemonNumber" class="art__number" aria-hidden="true">0000</span>
+          <img id="pokemonImage" width="475" height="475" alt="" decoding="async">
+        </section>
+        
+        <section class="info">
+          <p id="pokemonId" class="info__id">#0000</p>
+          <h2 id="pokemonName" class="info__name">Loading…</h2>
+          <ul id="pokemonTypes" class="chips" aria-label="Types"></ul>
+
+          <dl class="facts">
+            <div><dt>Height</dt><dd id="pokemonHeight">–</dd></div>
+            <div><dt>Weight</dt><dd id="pokemonWeight">–</dd></div>
+            <div class="facts__wide"><dt>Abilities</dt><dd><ul id="pokemonAbilities" class="abilities"></ul></dd></div>
+          </dl>
+
+          <h3 class="section-title">Base stats</h3>
+          <ul id="pokemonStats" class="stats"></ul>
+        </section>
+
+        <div id="errorPanel" class="error" role="alert" hidden>
+          <p id="errorMessage"></p>
+          <button id="retryBtn" type="button" class="btn btn--primary">Try again</button>
+        </div>
+      </article>
+
+      <nav class="controls" aria-label="Browse">
+        <button id="prevBtn" type="button" class="btn btn--ghost" disabled>Previous</button>
+        <button id="nextBtn" type="button" class="btn btn--primary">Random Pokémon</button>
+      </nav>
+      <p class="hint">Shortcuts: <kbd>←</kbd> previous, <kbd>→</kbd> random, <kbd>/</kbd> search</p>
+    </main>
+
+    <footer class="footer">
+      Data from <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a>.
+      Pokémon and their artwork are trademarks of Nintendo, Game Freak and Creatures.
+    </footer>
+
+    <p id="announcer" class="sr-only" aria-live="polite"></p>
+  </div>
+</body>
+</html>

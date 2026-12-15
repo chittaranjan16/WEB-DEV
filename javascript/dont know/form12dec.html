@@ -103,24 +103,27 @@
                 li.textContent = task;                
 
                 const removeBtn = document.createElement("button");
-                removeBtn.textContent = "Remove";
-                removeBtn.className = "remove-btn";
+                removeBtn.textContent = "❌";
+                
                 removeBtn.addEventListener("click", function () {
                     tasks.splice(index, 1);
                     add();
+                    console.log(tasks);
                 });
 
                 li.append(removeBtn);
                 itemList.append(li);
             });
         }
-
+    
+            
         form.addEventListener("submit", function (e) {
             e.preventDefault();
             const value = text.value;
             tasks.push(value);
             add();
             text.value = "";
+            console.log(tasks);
         });
     </script>
 </body>

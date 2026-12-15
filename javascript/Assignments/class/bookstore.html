@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 700px;
+            background-color: #414141;
+            padding: 2rem;
+            border-radius: 14px;
+            color: white;
+        }
+
+        #bookForm {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            height: 45px;
+            padding: 0 12px;
+            border: none;
+            border-radius: 6px;
+        }
+
+        #submitBtn {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #bookList {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .book-card {
+            background-color: #505050;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .book-card button {
+            margin-top: 12px;
+            padding: 6px 12px;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>My Book </h2>
+        <form id="bookForm">
+            <input type="text" id="titleInput" placeholder="Enter Book Title" >
+            <input type="text" id="authorInput" placeholder="Enter Author Name">
+
+            <select id="genreInput">
+                <option value="">Select Genre</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Biography">Biography</option>
+            </select>
+
+            <input type="submit" value="Create Book" id="submitBtn">
+        </form>
+
+        <h2 style="margin-top: 25px;">Your Books</h2>
+        <div id="bookList"></div>
+
+    </div>
+
+    <script>
+
+    let bookList = [];
+    let count = 1;
+
+    let bookForm = document.getElementById("bookForm");
+    let titleInput = document.getElementById("titleInput");
+    let authorInput = document.getElementById("authorInput");
+    let genreInput = document.getElementById("genreInput");
+    let bookListEle = document.getElementById("bookList");
+
+    // Display Books
+    function displayBooks(arr) {
+        if (arr.length === 0) {
+            bookListEle.innerHTML = "<p>No Books Available!</p>";
+            return;
+        }
+        let str = "";
+        for (let i = 0; i < arr.length; i++) {
+
+            str += `<div class="book-card">
+                        <h3>${arr[i].title}</h3>
+                        <p>Author: ${arr[i].author}</p>
+                        <p>Genre: ${arr[i].genre}</p>
+
+                        <button onclick="deleteBook(${arr[i].id})">Delete</button>
+                </div>`;
+        }
+        bookListEle.innerHTML = str;
+    }
+
+    displayBooks(bookList);
+
+    bookForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let title = titleInput.value;
+        let author = authorInput.value;
+        let genre = genreInput.value;
+
+        let newBook = {
+            id: count++,
+            title: title,
+            author: author,
+            genre: genre
+        };
+
+        bookList.push(newBook);
+
+        titleInput.value = "";
+        authorInput.value = "";
+        genreInput.value = "";
+
+        displayBooks(bookList);
+        console.log(bookList);
+    });
+
+
+    // Delete Book
+    function deleteBook(id) {
+
+        let index = bookList.findIndex(function(book) {
+            return book.id === id;
+        });
+
+        if (index !== -1) {
+            bookList.splice(index, 1);
+        }
+
+        displayBooks(bookList);
+        console.log(bookList);
+    }
+
+    </script>
+
+</body>
+</html>

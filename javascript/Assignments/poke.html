@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body{
+            background-color: rgb(34, 34, 34);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .main{
+            background-color:rgba(241, 238, 238, 0.863);
+            width: 400px;
+            height: 500px;
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.438);
+        }
+
+
+        .imgM{
+            width:200px ;
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main">
+        <div class="container">
+            <img src="" alt="image loading" class="imgM">
+            <div class="nametext">Loading..</div>
+            <button class="rdm-btn">RANDON<button>
+        </div>
+    </div>
+    
+    <script>
+        
+let nametext = document.querySelector(".nametext");
+let imgM = document.querySelector(".imgM");
+let random = document.querySelector(".rdm-btn");
+
+async function getPokemon() {
+    try {
+        let rdm = Math.floor(Math.random() * 1000) + 1;
+
+        let apilink = `https://pokeapi.co/api/v2/pokemon/${rdm}`;
+
+        let response = await fetch(apilink);
+        let data = await response.json();
+
+        nametext.textContent = data.name;
+
+        imgM.setAttribute("src", data.sprites.other["official-artwork"].front_default);
+
+        console.log(data);
+
+    } catch (error) {
+        console.log("Error:", error);
+        nametext.textContent = "Pokemon not found!";
+    }
+}
+
+random.addEventListener("click", function() {
+    getPokemon();
+});
+
+getPokemon();
+
+    </script>
+</body>
+</html>

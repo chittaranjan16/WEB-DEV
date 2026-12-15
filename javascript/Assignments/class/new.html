@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #f1f5f9;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            width: 540px;
+            background-color: rgb(65, 65, 65);
+            padding: 1.75rem;
+            border-radius: 14px;
+            min-height: 100px;
+        }
+
+        #taskForm {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            height: 50px;
+            padding: 0 12px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        #submitBtn {
+            width: 100px;
+            cursor: pointer;
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+        }
+
+        ul {
+            list-style: none;
+            margin-top: 1.25rem;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgb(80, 80, 80);
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #aaa;
+        }
+
+        .remove-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <form id="taskForm">
+            <input type="text" placeholder="Enter task" class="us-input">
+            <input type="submit" value="Add" id="submitBtn">
+        </form>
+
+        <ul id="itemList"></ul>
+    </div>
+
+    <script>
+
+        let taskList = [];
+        let count = 1;
+
+        let taskInput = document.querySelector(".us-input");
+        let taskForm = document.getElementById("taskForm");
+        let itemList = document.getElementById("itemList");
+
+        // Display Tasks
+        function displayTask(arr) {
+
+            if (arr.length === 0) {
+                itemList.innerHTML = "<li>Your List is Empty!</li>";
+                return;
+            }
+
+            let str = "";
+
+            for (let i = 0; i < arr.length; i++) {
+
+                str += `<li>
+                            <div class="task-left">
+                                <input type="checkbox" class="task-checkbox" ${arr[i].isCompleted ? "checked" : ""} onchange="toggleTask(${arr[i].id})">
+
+                                <span class="${arr[i].isCompleted ? "completed" : ""}">
+                                    ${arr[i].taskName}
+                                </span>
+                            </div>
+
+                            <button class="remove-btn onclick="deleteTask(${arr[i].id})">Delete</button>
+                        </li>`;
+            }
+
+            itemList.innerHTML = str;
+        }
+
+        displayTask(taskList);
+
+        // Add Task
+        taskForm.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            let taskName = taskInput.value.trim();
+
+            if (taskName === "") {
+                alert("Please Enter a Task!");
+                return;
+            }
+
+            let newTask = {
+                id: count++,
+                taskName: taskName,
+                isCompleted: false
+            };
+
+            taskList.push(newTask);
+
+            taskInput.value = "";
+
+            displayTask(taskList);
+        });
+
+        // Toggle Checkbox
+        function toggleTask(id) {
+
+            let task = taskList.find(function(task) {
+                return task.id === id;
+            });
+
+            if (task) {
+                task.isCompleted = !task.isCompleted;
+            }
+
+            displayTask(taskList);
+        }
+
+        // Delete Task
+        function deleteTask(id) {
+
+            let index = taskList.findIndex(function(task) {
+                return task.id === id;
+            });
+
+            if (index !== -1) {
+                taskList.splice(index, 1);
+            }
+
+            displayTask(taskList);
+        }
+
+    </script>
+
+</body>
+</html>
