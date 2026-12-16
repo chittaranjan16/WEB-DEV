@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //move all zeros to the end from the array
+
+
+        let arr= [10, 0 , 8 , 15 , 0 , 0 , 5 , 11];
+        console.log(arr);
+
+
+        let result = []
+        let zeroCount = 0;
+
+        for(let i = 0 ; i < arr.length ; i++){
+
+            if(arr[i] !== 0 ){
+                result.push(arr[i]);
+            }
+            else zeroCount++;
+        }
+
+        for(let i = 0 ; i < zeroCount; i++){
+
+            result.push(0);
+        }
+
+        console.log(result)
+    </script>
+    
+</body>
+</html>

@@ -3,17 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARRAY METHODS</title>
+    <title>ARRAY METHODS AND ITERATOR </title>
 </head>
 <body>
 
    
 
     <script>
+
+        let arr = [10,20,30,40,50];
+
+
+        //forEach
+        arr.forEach(display);
+
+        function display(val , index , arr){
+              console.log(val);
+              console.log(index);
+              console.log(arr);
+         }
          // map iterator
 
-         let arr = [10,20,30,40,50];
-
+         
          let res = arr.map(n => n*n);
 
          console.log(res)
@@ -59,10 +70,28 @@
          arr.forEach(x => console.log(x));
 
 
+         // it can accept three value one give element , other gives index , and third gived whole array
+
+         // map and forEach have same syntax
+         //syntax
+         //array.forEach(element , index , array){
+                  //code
+        //}
+
+         
+
+
 
          //for..of
          for (const ele of arr) {
-            console.log(ele/10);
+            console.log(ele/2);
+         }
+         
+
+
+         //for..in
+         for (const ele in arr) {
+            console.log(ele);
          }
 
 
@@ -98,6 +127,12 @@
          
 
 
+
+         //find
+         let n = [10 , 1 , 3 , 5 , 3 , 5 , 3];
+
+         let resultn = n.find(ele => ele == 3);
+         console.log(resultn);
 
         
          
