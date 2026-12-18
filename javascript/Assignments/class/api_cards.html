@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background-color: #222;
+            color: white;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        nav h2 {
+            font-size: 24px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav ul li {
+            cursor: pointer;
+        }
+
+        nav input {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        /* Main Section */
+        main {
+            padding: 100px 40px 80px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            font-size: 24px;
+        }
+
+        .heading p {
+            color: #666;
+        }
+
+        /* Product Grid */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* Product Card */
+        .card {
+            background-color: white;
+            padding: 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 300px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            height: 55px;
+            overflow: hidden;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #e69b00;
+            margin-bottom: 15px;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 10px;
+            background-color: #222;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background-color: #444;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 1000px) {
+            .container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            nav {
+                padding: 18px 20px;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h2>ShopZone</h2>
+
+        <ul>
+            <li>Home</li>
+            <li>Products</li>
+            <li>About</li>
+            <li>Contact</li>
+        </ul>
+
+        <input type="text" placeholder="Search products...">
+    </nav>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="heading">
+            <h2>Our Products</h2>
+            <p>Explore our latest collection</p>
+        </div>
+
+        <!-- Product Container -->
+        <div class="container"> 
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ShopZone. All Rights Reserved.</p>
+    </footer>
+
+
+    <script>
+        let container = document.querySelector(".container")
+
+        async function fetchdata() {
+            let res =  await fetch('https://fakestoreapi.com/products');
+            let data = await res.json();
+
+            console.log(data);
+            display(data);
+        }
+        
+
+
+        let cardsdata="";
+
+        function display(arr){
+            arr.forEach(elem => {
+                cardsdata=cardsdata+`<div class="card">
+                                        <img src=${elem.image}>
+                                        <h3>${elem.title}</h3>
+                                        <p class="price">$${elem.price}</p>
+                                        <p class="rating">⭐ ${elem.rating.rate} / 5</p>
+                                        <button>Add to Cart</button>
+                                    </div>`;
+            });
+            container.innerHTML=cardsdata;
+        }
+        fetchdata();
+
+    </script>
+</body>
+</html>
