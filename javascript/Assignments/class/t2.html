@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1{
+            font-size: 80px;
+        }
+    </style>
+</head>
+<body>
+    <h1></h1>
+
+    <script>
+        let h1 = document.querySelector('h1');
+    
+              
+        let rdm = 0;
+        let a = setInterval(()=>{
+            rdm =Math.floor(Math.random()*100);
+            h1.textContent=rdm;
+
+            if(rdm % 2 == 0){
+                document.body.style.backgroundColor="lightblue";
+            }
+            else{
+                document.body.style.backgroundColor="red";
+            }
+        },2000)
+    </script>
+    
+</body>
+</html>

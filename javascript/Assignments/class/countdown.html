@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1{
+            font-size: 80px;
+        }
+    </style>
+</head>
+<body>
+    <h1></h1>
+    
+</body>
+<script>
+
+
+   
+
+
+function count1(){
+    let count = 10;
+
+        let timer = setInterval(() => {
+            console.log(count);
+
+            document.querySelector('h1').textContent=count;
+
+            count--;
+
+            if(count % 2 == 0){
+                document.body.style.backgroundColor="red";
+            }
+            else{
+                document.body.style.backgroundColor="green";
+            }
+
+            if (count < -1) {
+                clearInterval(timer);
+                document.querySelector('h1').textContent="Happy New Year !!";
+            }
+
+        }, 1000);
+}
+
+count1();
+
+
+
+
+
+</script>
+</html>
