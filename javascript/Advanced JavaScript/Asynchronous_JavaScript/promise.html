@@ -18,6 +18,7 @@
 
       console.log(myPromise);
 
+
       myPromise
         .then((result) => {
           console.log(result);
@@ -25,6 +26,7 @@
         .catch((error) => {
           console.log(error);
         });
+
 
       //Task 1: Basic Promise
 
@@ -42,6 +44,7 @@
         }, 3000);
       });
 
+
       downloadPromise
         .then((result) => {
           console.log(result);
@@ -52,8 +55,6 @@
         .finally(() => {
           console.log("task done !!!");
         });
-
-
 
 
       //task 2
@@ -74,15 +75,16 @@
       });
 
       studentPromise
-            .then((result) => {
-                console.log(result.name);
-                console.log(result.age);
-                console.log(result.course);
-                console.log(studentPromise);
-            })
-            .catch((error) => {
-                console.log(error);
-            });
+        .then((result) => {
+          console.log(result.name);
+          console.log(result.age);
+          console.log(result.course);
+          console.log(studentPromise);
+        })
+
+        .catch((error) => {
+          console.log(error);
+        });
     </script>
   </body>
 </html>

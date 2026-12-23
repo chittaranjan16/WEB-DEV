@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eat&Split</title>
+    <link rel="stylesheet" href="../fontawesome-free-7.3.1-web/css/all.css" />
+    <link rel="stylesheet" href="../BS/bootstrap/css/bootstrap.css" />
+    <link rel="stylesheet" href="./Home.css" />
+  </head>
+  <body>
+    <nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">EAT AND SPLIT</span>
+      </div>
+    </nav>
+    <div class="card c1">
+      <div class="row">
+        <div class="col-sm-6 mb-3 mb-sm-0">
+          <div class="card">
+            <div class="card-header bg-primary text-white text-center fs-3">
+              Friend List
+            </div>
+
+            <div class="card-body">
+              <div id="list-scr"></div>
+            </div>
+
+            <div class="card-body">
+              <button class="btn btn-primary mb-2" id="add-btn">
+                ADD NEW FRIEND
+              </button>
+              <div id="add-new-frnd">
+                <input
+                  type="text"
+                  placeholder="Enter Your new Friend"
+                  class="form-control mb-2"
+                  id="new-data"
+                />
+                <input
+                  type="submit"
+                  value="ADD"
+                  class="btn btn-primary"
+                  id="add-new-data-btn"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6">
+          <div class="card" id="split-scr"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./Home.js"></script>
+  </body>
+</html>
