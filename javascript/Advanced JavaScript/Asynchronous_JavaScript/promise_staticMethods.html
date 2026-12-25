@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promise Methods</title>
+  </head>
+  <body>
+
+    <script>
+      let p1 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve("Promise 1 comapleted");
+          // rejected("promise 1 rejected")
+        }, 3000);
+      });
+      let p2 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve("Promise 2 completed");
+          // rejected("Promise 2 rejected");
+        }, 2000);
+      });
+
+      let p3 = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          // resolve("Promise 3 resolved");
+          reject("Promise 3 failed");
+        }, 1000);
+      });
+
+      let a1 = Promise.resolve(10);
+      let a2 = Promise.resolve(20);
+      let a3 = Promise.resolve(30);
+      Promise.all([a1, a2, a3])
+        .then((res) => console.log(res))
+        .catch((err) => console.log(err)); // Waits for all promises to get settled.
+
+      Promise.allSettled([p1, p2, p3])
+        .then((res) => console.log(res))
+        .catch((err) => console.log(err)); // waits until every Promise finishes, whether fulfilled or rejected.
+
+      Promise.race([p2, p1])
+        .then((res) => console.log(res))
+        .catch((err) => console.log(err)); // Returns the result of the first Promise to settle (fulfilled or rejected).
+
+      Promise.any([p1, p2, p3])
+        .then((res) => console.log(res))
+        .catch((err) => console.log(err)); // Returns the result of the first successfully fulfilled Promise.
+    </script>
+  </body>
+</html>
