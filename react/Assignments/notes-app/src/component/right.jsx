@@ -2,7 +2,7 @@ import React from 'react'
 
 function Right({ task, setTask }) {
   
-  // Optional delete function to remove a note by index
+  
   function deleteTask(indexToDelete) {
     if (setTask) {
       setTask(task.filter((_, idx) => idx !== indexToDelete));
