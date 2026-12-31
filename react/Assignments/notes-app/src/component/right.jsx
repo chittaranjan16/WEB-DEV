@@ -10,11 +10,11 @@ function Right({ task, setTask }) {
   }
 
   return (
-    <div className="w-full md:w-3/4 min-h-screen bg-black p-8 lg:p-12 border-t md:border-t-0 md:border flex flex-col">
+    <div className="w-full  min-h-screen bg-black p-8 lg:p-12 border-t  flex flex-col">
       
       
       <div className="flex items-center gap-3.5 mb-5 mt-7 shrink-0">
-        <h1 className="text-2xl lg:text-2xl font-extrabold tracking-tight text-white">
+        <h1 className="text-2xl lg:text-2xl font-bold tracking-tight text-white">
           Notes
         </h1>
 

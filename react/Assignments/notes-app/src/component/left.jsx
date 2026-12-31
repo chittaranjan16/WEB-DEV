@@ -9,7 +9,6 @@ function Left({ task, setTask }) {
     e.preventDefault();
 
     let newTask = [...task];
-
     newTask.push({ title, detail });
 
     setTask(newTask);
@@ -39,6 +38,7 @@ function Left({ task, setTask }) {
           value={detail}
           onChange={(e) => setDetail(e.target.value)}
           placeholder="Enter Details"
+          required
         />
 
         <button className="bg-blue-600 text-white w-full h-16 rounded active:scale-95">
